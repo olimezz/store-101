@@ -183,18 +183,6 @@ export function TireFinderBar() {
               <h2 className="font-display text-xl font-bold uppercase tracking-wide text-[#082839] sm:text-2xl">
                 Cerca il tuo pneumatico per misura
               </h2>
-              <p className="text-xs text-[#4E6472]">
-                Digita solo i numeri della misura, senza simboli o lettere (es.{" "}
-                <span className="font-mono font-bold text-[#082839]">
-                  245 40 18
-                </span>{" "}
-                &rarr;{" "}
-                <span className="font-mono font-bold text-[#0874BC]">
-                  245/40R18
-                </span>
-                ): gli <span className="font-bold text-[#082839]">/</span> si
-                inseriscono in automatico
-              </p>
             </div>
           </div>
 
