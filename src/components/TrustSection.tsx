@@ -6,36 +6,36 @@ import { CalendarCheck2, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 
 const TRUST_ITEMS = [
   {
-    title: "Pagamenti Sicuri SSL & Stripe",
+    title: "Prezzi Diretti & Pagamenti Sicuri",
     description:
-      "Transazioni crittografate 256-bit con Carta, Apple Pay, Google Pay e Klarna protette da antifrode Stripe.",
+      "Approvvigionamento diretto senza intermediari e checkout crittografato SSL 256-bit via Stripe (Carta, Apple Pay, Google Pay e Klarna).",
     icon: ShieldCheck,
     accentBg: "bg-[#0052FF]/10",
     accentText: "text-[#0052FF]",
     accentBorder: "border-t-[#0052FF]",
   },
   {
-    title: "Spedizione Express 24/48h",
+    title: "Logistica Tracciata 24/48h",
     description:
-      "Consegna tracciata gratuita oltre €150 a casa tua o direttamente presso oltre 1.200 officine partner.",
+      "Spedizione espressa gratuita oltre €150 con tracking in tempo reale: ricevi le gomme a domicilio o direttamente in 1.200+ officine partner.",
     icon: Truck,
     accentBg: "bg-[#FF5A1F]/10",
     accentText: "text-[#FF5A1F]",
     accentBorder: "border-t-[#FF5A1F]",
   },
   {
-    title: "DOT Recente Garantito (< 12 mesi)",
+    title: "DOT Fresco & Stoccaggio Certificato",
     description:
-      "Solo pneumatici di fabbricazione recente conservati in magazzini climatizzati secondo standard costruttori.",
+      "Solo pneumatici nuovi di fabbricazione recente (< 12 mesi), conservati in magazzini climatizzati secondo gli standard dei costruttori UE.",
     icon: CalendarCheck2,
     accentBg: "bg-[#10B981]/10",
     accentText: "text-[#10B981]",
     accentBorder: "border-t-[#10B981]",
   },
   {
-    title: "Reso Facile 14 Giorni",
+    title: "Assistenza Tecnica & Reso 14gg",
     description:
-      "Diritto di recesso trasparente con ritiro a domicilio su gomme non montate e rimborso rapido su Stripe.",
+      "Supporto diretto via WhatsApp ed email per scelta misura da libretto o preventivi flotte, garanzia 24 mesi e reso semplice su gomme non montate.",
     icon: RotateCcw,
     accentBg: "bg-[#0EA5E9]/10",
     accentText: "text-[#0EA5E9]",
@@ -46,10 +46,28 @@ const TRUST_ITEMS = [
 export function TrustSection() {
   return (
     <section
-      aria-label="Garanzie e vantaggi STORE 101"
+      aria-labelledby="trust-heading"
       className="border-y border-[#E2E8F0] bg-white py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-10 max-w-3xl text-center">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#0052FF]">
+            Perché scegliere STORE 101
+          </span>
+          <h2
+            id="trust-heading"
+            className="mt-2 font-display font-extrabold uppercase tracking-[-0.02em] text-[#0F172A]"
+            style={{ fontSize: "clamp(1.5rem, 2.6vw, 2.15rem)" }}
+          >
+            La solidità della distribuzione diretta, la rapidità dell&apos;e-commerce
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-[#475569] sm:text-base">
+            Selezioniamo pneumatici dai migliori hub logistici europei per
+            offrire a privati, officine e flotte prezzi competitivi tutto
+            l&apos;anno, disponibilità verificata e consulenza specializzata.
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST_ITEMS.map((item, idx) => {
             const Icon = item.icon;

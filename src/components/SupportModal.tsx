@@ -91,10 +91,11 @@ export function SupportModal({
               </div>
               <div>
                 <Dialog.Title className="font-display text-lg font-bold text-[#0F172A]">
-                  Assistenza Tecnica Misure
+                  Consulenza Misure &amp; Preventivi
                 </Dialog.Title>
                 <Dialog.Description className="text-xs text-[#475569]">
-                  Un esperto STORE 101 verifica la compatibilità dal libretto
+                  Verifica omologazione da libretto, consiglio qualità/prezzo o
+                  quotazioni per officine e flotte
                 </Dialog.Description>
               </div>
             </div>
@@ -116,8 +117,9 @@ export function SupportModal({
                 Richiesta inviata! Ticket {successTicket}
               </h3>
               <p className="mt-1.5 text-sm text-[#475569]">
-                Il nostro team tecnico ti risponderà via email entro 2 ore
-                lavorative con le gomme omologate per il tuo veicolo.
+                Il nostro reparto tecnico verificherà compatibilità da libretto,
+                disponibilità dai magazzini europei e migliore quotazione
+                rispondendoti via email entro 2 ore lavorative.
               </p>
               <button
                 type="button"
@@ -210,7 +212,7 @@ export function SupportModal({
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Indica se cerchi estivi, invernali o 4 stagioni e il tuo stile di guida..."
+                  placeholder="Indica utilizzo, stagione (estivi, invernali, 4 stagioni) o quantità per preventivo dedicato / fornitura B2B..."
                   className="mt-1.5 w-full rounded-xl border border-[#E2E8F0] p-3.5 text-sm text-[#0F172A] focus:border-[#0052FF] focus:outline-none focus:ring-2 focus:ring-[#0052FF]/20"
                 />
               </div>
@@ -264,7 +266,7 @@ export function SupportModal({
                     Invio in corso...
                   </>
                 ) : (
-                  "Invia richiesta a un tecnico"
+                  "Richiedi consulenza o preventivo"
                 )}
               </button>
             </form>

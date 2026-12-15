@@ -61,7 +61,7 @@ export function HeroSection() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
             <Zap className="h-3.5 w-3.5 text-[#FF5A1F]" aria-hidden="true" />
-            <span>Nuova Collezione 2026</span>
+            <span>Distribuzione Diretta Pneumatici</span>
             <span className="rounded-full bg-[#FF5A1F] px-2 py-0.5 text-[10px] font-extrabold text-white">
               -5% SU 4 GOMME
             </span>
@@ -71,50 +71,51 @@ export function HeroSection() {
             className="mt-5 font-display font-extrabold uppercase leading-[1.06] tracking-[-0.025em] text-white"
             style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
           >
-            Performance e sicurezza{" "}
+            I migliori pneumatici,{" "}
             <span className="bg-gradient-to-r from-[#60A5FA] via-[#E2E8F0] to-white bg-clip-text text-transparent">
-              senza compromessi
+              al miglior prezzo online
             </span>
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Scopri pneumatici premium delle migliori marche. Progettati per
-            massima aderenza, durata chilometrica e controllo totale su ogni
-            strada.
+            Dalla nostra rete di distribuzione europea direttamente a casa tua o
+            dal tuo gommista di fiducia. Gomme per Auto, 4&times;4/SUV e
+            Trasporto Leggero dei migliori marchi, con disponibilità reale e
+            tracciabilità completa dell&apos;ordine.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <button
               type="button"
-              onClick={() => scrollTo("catalogo")}
+              onClick={() => scrollTo("configuratore-misure", "tire-size-input")}
               className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#0052FF] px-7 text-sm font-bold uppercase tracking-wide text-white shadow-[0_12px_28px_-6px_rgba(0,82,255,0.55)] transition-colors hover:bg-[#003ECC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <span>Acquista Ora</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <SlidersHorizontal className="h-4 w-4 text-white" aria-hidden="true" />
+              <span>Cerca per Misura</span>
             </button>
 
             <button
               type="button"
-              onClick={() => scrollTo("configuratore-misure", "tire-size-input")}
+              onClick={() => scrollTo("catalogo")}
               className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 text-sm font-bold uppercase tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <SlidersHorizontal className="h-4 w-4 text-[#FF5A1F]" aria-hidden="true" />
-              <span>Trova la tua Gomma</span>
+              <span>Sfoglia il Catalogo</span>
+              <ArrowRight className="h-4 w-4 text-[#FF5A1F]" aria-hidden="true" />
             </button>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-medium text-slate-300 sm:text-sm">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
-              DOT recente garantito (&lt; 12 mesi)
+              DOT fresco garantito (&lt; 12 mesi)
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
-              Checkout sicuro Stripe
+              Spedizione tracciata 24/48h
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
-              Consegna Express 24/48h
+              Servizio Privati, Officine &amp; Flotte
             </span>
           </div>
         </motion.div>

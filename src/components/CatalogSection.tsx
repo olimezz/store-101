@@ -34,7 +34,7 @@ const QUICK_PILLS: { key: CategoryNavKey; label: string; activeClass: string }[]
   },
   {
     key: "suv-furgo",
-    label: "SUV & Furgo",
+    label: "SUV, 4x4 & Furgo",
     activeClass: "bg-[#0052FF] text-white border-[#0052FF]",
   },
   {
@@ -73,7 +73,7 @@ export function CatalogSection() {
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-[#0052FF]">
             <Sparkles className="h-3.5 w-3.5 text-[#FF5A1F]" aria-hidden="true" />
-            Catalogo Certificato UE &bull; DOT 2026
+            Disponibilità Reale a Magazzino &bull; Prezzi IVA Inclusa
           </span>
           <h2
             id="catalogo-heading"
@@ -81,12 +81,13 @@ export function CatalogSection() {
             style={{ fontSize: "clamp(1.65rem, 3vw, 2.5rem)" }}
           >
             {hasActiveFilters
-              ? `Risultati Filtrati (${filteredProducts.length})`
-              : "Selezione in Evidenza"}
+              ? `Pneumatici Compatibili (${filteredProducts.length})`
+              : "Pneumatici Selezionati al Miglior Prezzo"}
           </h2>
           <p className="mt-1.5 max-w-2xl text-sm text-[#475569] sm:text-base">
-            Pneumatici testati per massima tenuta sul bagnato e durata. Seleziona
-            un treno completo da 4 gomme per ottenere subito il{" "}
+            Gomme omologate UE per autovetture, 4&times;4/SUV e trasporto
+            leggero dai migliori costruttori internazionali. Acquista il treno
+            completo da 4 gomme per ottenere subito il{" "}
             <strong className="font-bold text-[#0F172A]">-5% automatico</strong>.
           </p>
         </div>
@@ -149,13 +150,13 @@ export function CatalogSection() {
         <div className="mt-10 rounded-2xl border border-[#E2E8F0] bg-white p-10 text-center shadow-card">
           <p className="font-display text-xl font-extrabold text-[#0F172A]">
             {products.length === 0
-              ? "Nessun pneumatico presente in catalogo"
-              : "Nessun pneumatico corrisponde esattamente a questa combinazione"}
+              ? "Catalogo in aggiornamento — richiedi subito la tua misura"
+              : "Non vedi la tua misura in pronta consegna?"}
           </p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#475569]">
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#475569]">
             {products.length === 0
-              ? "Nessuna giacenza o prodotto fittizio presente. Il catalogo e le giacenze reali verranno sincronizzati tramite importazione CSV."
-              : "Prova ad allargare i filtri di misura oppure chiedi ai nostri tecnici: possiamo ordinare qualsiasi misura su richiesta in 24/48h."}
+              ? "Le giacenze reali vengono sincronizzate tramite importazione CSV. Puoi comunque inviarci subito la misura richiesta per ricevere un preventivo diretto per auto, 4×4/SUV, furgoni (C/8PR) o flotte."
+              : "Grazie alla nostra rete di distribuzione diretta multi-fornitore possiamo reperire oltre 35.000 referenze per auto, 4×4/SUV, furgoni rinforzati (C/8PR) e flotte aziendali con quotazione dedicata in giornata."}
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             {products.length > 0 ? (
@@ -172,7 +173,7 @@ export function CatalogSection() {
               onClick={() => setSupportOpen(true)}
               className="min-h-[46px] rounded-xl border border-[#E2E8F0] bg-white px-6 text-sm font-bold text-[#0F172A] hover:bg-slate-50"
             >
-              Richiedi misura a un tecnico
+              Richiedi preventivo misura
             </button>
           </div>
         </div>

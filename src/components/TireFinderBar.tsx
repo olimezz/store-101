@@ -168,10 +168,10 @@ export function TireFinderBar() {
             </div>
             <div>
               <h2 className="font-display text-base font-extrabold uppercase tracking-tight text-[#0F172A] sm:text-lg">
-                Trova il tuo Pneumatico
+                Cerca il tuo Pneumatico per Misura
               </h2>
               <p className="text-xs text-[#475569]">
-                Digita solo i numeri della misura (es.{" "}
+                Digita solo i numeri della misura, senza simboli o lettere (es.{" "}
                 <span className="font-semibold tabular-nums text-[#0F172A]">
                   245 40 18
                 </span>{" "}
@@ -203,7 +203,7 @@ export function TireFinderBar() {
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#0052FF]/10 px-3.5 text-xs font-semibold text-[#0052FF] transition-colors hover:bg-[#0052FF]/15"
             >
               <HelpCircle className="h-4 w-4" aria-hidden="true" />
-              Dubbi sulla misura?
+              Assistenza misura &amp; preventivi
             </button>
           </div>
         </div>

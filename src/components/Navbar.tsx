@@ -53,7 +53,7 @@ const NAV_CATEGORIES: {
   },
   {
     key: "suv-furgo",
-    label: "SUV & Furgo",
+    label: "SUV, 4x4 & Furgo",
     activeColor: "text-[#0052FF]",
     indicatorColor: "bg-[#0052FF]",
   },
@@ -130,8 +130,8 @@ export function Navbar() {
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-2 text-center text-xs font-semibold tracking-tight sm:text-sm">
           <Truck className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
           <span>
-            Spedizione Gratuita su ordini oltre €150 &bull; Montaggio presso
-            oltre 1.200 officine partner o consegna a casa tua
+            Prezzi da distribuzione diretta &bull; Spedizione Gratuita oltre
+            €150 &bull; Consegna a domicilio o in 1.200+ officine partner
           </span>
         </div>
       </div>
@@ -293,7 +293,7 @@ export function Navbar() {
                 type="search"
                 value={filters.search}
                 onChange={(e) => setFilter("search", e.target.value)}
-                placeholder="Cerca misura (es. 225/45 R17)"
+                placeholder="Cerca misura (es. 2055516) o marca"
                 aria-label="Cerca pneumatico per misura o marca"
                 className="min-h-[44px] w-52 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] pl-10 pr-3 text-sm text-[#0F172A] placeholder:text-[#475569]/70 transition-colors focus:border-[#0052FF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]/20 xl:w-64"
               />
@@ -336,7 +336,7 @@ export function Navbar() {
                 <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl focus:outline-none">
                   <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
                     <Dialog.Title className="font-display text-lg font-bold text-[#0F172A]">
-                      Area Clienti STORE 101
+                      Area Clienti &amp; Tracking STORE 101
                     </Dialog.Title>
                     <Dialog.Close asChild>
                       <button
@@ -349,7 +349,13 @@ export function Navbar() {
                     </Dialog.Close>
                   </div>
 
-                  <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-[#F8FAFC] p-1">
+                  <p className="mt-3 text-xs leading-relaxed text-[#475569]">
+                    Accedi per monitorare la tracciabilità della spedizione in
+                    tempo reale, salvare le misure dei tuoi veicoli o richiedere
+                    listini dedicati per officine e flotte.
+                  </p>
+
+                  <div className="mt-3 grid grid-cols-2 gap-1 rounded-xl bg-[#F8FAFC] p-1">
                     <button
                       type="button"
                       onClick={() => {
@@ -492,7 +498,7 @@ export function Navbar() {
                 autoFocus
                 value={filters.search}
                 onChange={(e) => setFilter("search", e.target.value)}
-                placeholder="Cerca misura (es. 225/45 R17) o marca..."
+                placeholder="Cerca misura (es. 2055516) o marca..."
                 aria-label="Cerca pneumatico"
                 className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] bg-white pl-10 pr-20 text-sm text-[#0F172A] focus:border-[#0052FF] focus:outline-none focus:ring-2 focus:ring-[#0052FF]/20"
               />

@@ -33,9 +33,9 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
-              E-commerce italiano specializzato in pneumatici premium auto, SUV e
-              veicoli commerciali con checkout certificato Stripe e rete di
-              montaggio nazionale.
+              Specialisti nella distribuzione e vendita online di pneumatici per
+              autovetture, 4&times;4/SUV e trasporto leggero. Prezzi diretti,
+              tracciabilità ordine in tempo reale e rete di montaggio nazionale.
             </p>
             <address className="space-y-2 not-italic text-xs text-slate-400">
               <p className="font-semibold text-slate-200">[RAGIONE_SOCIALE]</p>
@@ -55,22 +55,22 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/#catalogo" className="hover:text-white">
-                  Pneumatici Estivi
+                  Pneumatici Estivi Auto &amp; Sport
                 </Link>
               </li>
               <li>
                 <Link href="/#catalogo" className="hover:text-white">
-                  Pneumatici Invernali 3PMSF
+                  Pneumatici Invernali Certificati 3PMSF
                 </Link>
               </li>
               <li>
                 <Link href="/#catalogo" className="hover:text-white">
-                  Pneumatici 4 Stagioni
+                  Pneumatici 4 Stagioni All-Season
                 </Link>
               </li>
               <li>
                 <Link href="/#catalogo" className="hover:text-white">
-                  SUV, Crossover &amp; Furgo
+                  SUV, 4&times;4 &amp; Trasporto Leggero
                 </Link>
               </li>
               <li>
@@ -98,7 +98,8 @@ export function Footer() {
               <li className="text-xs leading-relaxed text-slate-400">
                 Lun–Ven 08:30–19:00 &bull; Sab 09:00–13:00
                 <br />
-                Supporto tecnico omologazione libretto e officine partner.
+                Consulenza misura da libretto, tracking spedizioni e preventivi
+                dedicati per privati, gommisti e flotte.
               </li>
             </ul>
           </div>

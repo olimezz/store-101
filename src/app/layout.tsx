@@ -5,17 +5,22 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "STORE 101 — Pneumatici Premium Estivi, Invernali e 4 Stagioni",
+    default:
+      "STORE 101 — Pneumatici Online al Miglior Prezzo | Auto, SUV 4x4 e Furgoni",
     template: "%s | STORE 101",
   },
   description:
-    "Acquista online pneumatici premium Michelin, Bridgestone, Goodyear, Pirelli e Continental. Logistica integrata Italia/Import, sconto -5% su 4 gomme e checkout sicuro Stripe.",
+    "Acquista pneumatici online per auto, 4x4/SUV e trasporto leggero dai migliori marchi (Michelin, Pirelli, Continental, Bridgestone, Goodyear). Ricerca rapida per misura, prezzi da distribuzione diretta, logistica integrata Italia/Import, -5% su 4 gomme e checkout sicuro Stripe.",
   keywords: [
     "pneumatici online",
+    "pneumatici al miglior prezzo",
+    "cerca pneumatici per misura",
     "gomme auto",
+    "gomme SUV 4x4",
+    "pneumatici trasporto leggero",
     "pneumatici estivi",
-    "pneumatici invernali",
-    "4 stagioni",
+    "pneumatici invernali 3PMSF",
+    "pneumatici 4 stagioni",
     "STORE 101",
   ],
 };

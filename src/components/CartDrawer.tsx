@@ -213,8 +213,8 @@ export function CartDrawer() {
                   Il carrello è vuoto
                 </p>
                 <p className="mt-1.5 max-w-xs text-sm text-[#475569]">
-                  Scegli i tuoi pneumatici e approfitta dello sconto automatico
-                  del 5% sul treno completo da 4 gomme.
+                  Cerca la tua misura a prezzo di distribuzione diretta e
+                  approfitta del -5% automatico sul treno completo da 4 gomme.
                 </p>
                 <button
                   type="button"
@@ -341,7 +341,7 @@ export function CartDrawer() {
                 {/* Delivery Mode */}
                 <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#475569]">
-                    Modalità di consegna
+                    Destinazione spedizione tracciata
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     <button

@@ -78,19 +78,20 @@ export function NewsletterSection() {
           <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5A1F] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
               <Gift className="h-3.5 w-3.5" aria-hidden="true" />
-              Offerta Benvenuto
+              Bonus Primo Ordine &bull; Club STORE 101
             </span>
             <h2
               id="newsletter-heading"
               className="mt-4 font-display font-extrabold uppercase leading-tight tracking-[-0.02em] text-white"
               style={{ fontSize: "clamp(1.65rem, 3vw, 2.4rem)" }}
             >
-              €15 di sconto sul tuo primo treno di gomme
+              Risparmia subito €15 sul tuo prossimo cambio gomme
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-200 sm:text-base">
-              Iscriviti al Club STORE 101 per ricevere subito il coupon da €15,
-              avvisi sul cambio stagionale e offerte riservate su Michelin,
-              Pirelli, Bridgestone, Goodyear e Continental.
+              Iscriviti per sbloccare all&apos;istante il coupon da €15, ricevere
+              promemoria sulle scadenze cambio stagionale e accedere agli stock a
+              prezzo di distribuzione su Michelin, Pirelli, Continental,
+              Bridgestone e Goodyear.
             </p>
           </div>
 
