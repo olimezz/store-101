@@ -20,7 +20,12 @@ export type CategoryNavKey =
   | "suv-furgo"
   | "accessori";
 
-export type SortOption = "featured" | "price-asc" | "price-desc" | "rating";
+export type SortOption =
+  | "featured"
+  | "price-asc"
+  | "price-desc"
+  | "brand-asc"
+  | "rating";
 
 export interface CatalogFilters {
   category: CategoryNavKey;
@@ -146,7 +151,10 @@ export function CatalogFilterProvider({
       if (!matchesTireSize(product, filters.tireSize)) {
         return false;
       }
-      if (filters.brand !== "all" && product.brand !== filters.brand) {
+      if (
+        filters.brand !== "all" &&
+        product.brand.toUpperCase() !== filters.brand.toUpperCase()
+      ) {
         return false;
       }
 
@@ -185,13 +193,34 @@ export function CatalogFilterProvider({
       return true;
     });
 
+    const availabilityPriority = (p: Product): number => {
+      const isDelmax = p.brand.toUpperCase() === "DELMAX";
+      if (isDelmax && p.stockItalia > 0) return 0;
+      if (isDelmax) return 1;
+      if (p.stockItalia > 0) return 2;
+      return 3;
+    };
+
     const sorted = [...matched];
     switch (filters.sort) {
       case "price-asc":
-        sorted.sort((a, b) => a.priceEur - b.priceEur);
+        sorted.sort(
+          (a, b) =>
+            availabilityPriority(a) - availabilityPriority(b) ||
+            a.priceEur - b.priceEur
+        );
         break;
       case "price-desc":
-        sorted.sort((a, b) => b.priceEur - a.priceEur);
+        sorted.sort(
+          (a, b) =>
+            availabilityPriority(a) - availabilityPriority(b) ||
+            b.priceEur - a.priceEur
+        );
+        break;
+      case "brand-asc":
+        sorted.sort((a, b) =>
+          a.brand.localeCompare(b.brand, "it") || a.priceEur - b.priceEur
+        );
         break;
       case "rating":
         sorted.sort(
@@ -200,7 +229,11 @@ export function CatalogFilterProvider({
         break;
       case "featured":
       default:
-        sorted.sort((a, b) => Number(a.badgeNumber) - Number(b.badgeNumber));
+        sorted.sort(
+          (a, b) =>
+            availabilityPriority(a) - availabilityPriority(b) ||
+            Number(a.badgeNumber || 999) - Number(b.badgeNumber || 999)
+        );
         break;
     }
 

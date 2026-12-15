@@ -86,16 +86,15 @@ export function SupportModal({
         <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl focus:outline-none">
           <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] pb-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0052FF]/10 text-[#0052FF]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#082839] text-[#FFDB27]">
                 <Headphones className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <Dialog.Title className="font-display text-lg font-bold text-[#0F172A]">
-                  Consulenza Misure &amp; Preventivi
+                <Dialog.Title className="font-display text-xl font-bold uppercase tracking-tight text-[#082839]">
+                  Aiuto Scelta Misura &amp; Disponibilità
                 </Dialog.Title>
-                <Dialog.Description className="text-xs text-[#475569]">
-                  Verifica omologazione da libretto, consiglio qualità/prezzo o
-                  quotazioni per officine e flotte
+                <Dialog.Description className="text-xs text-[#4E6472]">
+                  Verifica compatibilità da libretto o richiesta misura specifica DELMAX e multimarca
                 </Dialog.Description>
               </div>
             </div>
@@ -116,17 +115,17 @@ export function SupportModal({
               <h3 className="mt-3 font-display text-base font-bold text-[#0F172A]">
                 Richiesta inviata! Ticket {successTicket}
               </h3>
-              <p className="mt-1.5 text-sm text-[#475569]">
-                Il nostro reparto tecnico verificherà compatibilità da libretto,
-                disponibilità dai magazzini europei e migliore quotazione
-                rispondendoti via email entro 2 ore lavorative.
+              <p className="mt-1.5 text-sm text-[#4E6472]">
+                Il nostro team verificherà compatibilità da libretto,
+                disponibilità a magazzino e prezzo aggiornato rispondendoti via
+                email nel più breve tempo possibile.
               </p>
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
-                className="mt-5 min-h-[44px] rounded-xl bg-[#0052FF] px-6 text-sm font-bold text-white hover:bg-[#003ECC]"
+                className="mt-5 min-h-[44px] rounded-lg bg-[#082839] px-6 text-sm font-bold text-white hover:bg-[#0874BC]"
               >
-                Torna al catalogo
+                Torna al negozio
               </button>
             </div>
           ) : (
@@ -212,7 +211,7 @@ export function SupportModal({
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Indica utilizzo, stagione (estivi, invernali, 4 stagioni) o quantità per preventivo dedicato / fornitura B2B..."
+                  placeholder="Indica se cerchi pneumatici estivi, invernali o 4 stagioni, la marca preferita (es. DELMAX, Michelin...) e la quantità..."
                   className="mt-1.5 w-full rounded-xl border border-[#E2E8F0] p-3.5 text-sm text-[#0F172A] focus:border-[#0052FF] focus:outline-none focus:ring-2 focus:ring-[#0052FF]/20"
                 />
               </div>
@@ -258,7 +257,7 @@ export function SupportModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#0052FF] px-5 text-sm font-bold text-white transition-colors hover:bg-[#003ECC] disabled:opacity-60"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#FFDB27] px-5 text-sm font-extrabold uppercase tracking-wider text-[#051C2B] transition-colors hover:bg-[#F3C93D] disabled:opacity-60"
               >
                 {submitting ? (
                   <>
@@ -266,7 +265,7 @@ export function SupportModal({
                     Invio in corso...
                   </>
                 ) : (
-                  "Richiedi consulenza o preventivo"
+                  "Invia richiesta disponibilità"
                 )}
               </button>
             </form>

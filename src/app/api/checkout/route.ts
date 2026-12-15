@@ -167,8 +167,8 @@ export async function POST(request: Request) {
       : order.hasChinaImport
         ? "Spedizione Import Su Ordinazione (5-15 gg lav.)"
         : deliveryMode === "partner-workshop"
-          ? "Spedizione Magazzino Italia presso Officina Partner (4-7 gg)"
-          : "Spedizione Magazzino Italia a Domicilio (4-7 gg)";
+          ? "Ritiro su appuntamento — Magazzino Roma (CAP 00133 / 00134)"
+          : "Spedizione Corriere Espresso Inclusa (4-7 gg lav.)";
 
     const itemsSummary = order.lines
       .map(

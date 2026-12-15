@@ -6,10 +6,10 @@ import {
 } from "@/data/products";
 
 export const PFU_FEE_PER_TIRE_EUR = 3.5;
-export const FREE_SHIPPING_THRESHOLD_EUR = 150;
-export const STANDARD_SHIPPING_EUR = 14.9;
+export const FREE_SHIPPING_THRESHOLD_EUR = 0;
+export const STANDARD_SHIPPING_EUR = 0;
 export const FULL_SET_MIN_QTY = 4;
-export const FULL_SET_DISCOUNT_RATE = 0.05;
+export const FULL_SET_DISCOUNT_RATE = 0;
 
 export interface CartItemInput {
   productId: string;

@@ -3,117 +3,119 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: "Informativa Privacy",
   description:
-    "Informativa sul trattamento dei dati personali ai sensi dell'art. 13 del Regolamento (UE) 2016/679 (GDPR) per STORE 101.",
+    "Informativa sul trattamento dei dati personali ai sensi dell'art. 13 del Regolamento (UE) 2016/679 (GDPR) per STORE 101 — Pneustore 101 Srls.",
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
-      <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-card sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-widest text-[#0052FF]">
+      <div className="rounded-2xl border border-[#DCE3E6] bg-white p-6 shadow-card sm:p-10">
+        <p className="text-xs font-extrabold uppercase tracking-widest text-[#0874BC]">
           Regolamento (UE) 2016/679 (GDPR)
         </p>
         <h1
-          className="mt-2 font-display font-extrabold tracking-tight text-[#0F172A]"
-          style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)" }}
+          className="mt-2 font-display font-extrabold uppercase tracking-tight text-[#082839]"
+          style={{ fontSize: "clamp(1.85rem, 3.6vw, 2.75rem)" }}
         >
-          Privacy Policy
+          Informativa Privacy
         </h1>
-        <p className="mt-2 text-sm text-[#475569]">
+        <p className="mt-2 text-sm text-[#4E6472]">
           Ultimo aggiornamento: 2026 &bull; Titolare del Trattamento:{" "}
-          <strong className="text-[#0F172A]">[RAGIONE_SOCIALE]</strong>
+          <strong className="text-[#082839]">PNEUSTORE 101 SRLS</strong>
         </p>
 
-        <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#475569]">
+        <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#4E6472]">
           <section>
-            <h2 className="font-display text-lg font-bold text-[#0F172A]">
+            <h2 className="font-display text-xl font-bold uppercase text-[#082839]">
               1. Titolare del Trattamento
             </h2>
             <p className="mt-2">
               Il Titolare del trattamento dei dati personali raccolti tramite
               l&apos;e-commerce <strong>STORE 101</strong> è{" "}
-              <strong>[RAGIONE_SOCIALE]</strong>, con sede legale in{" "}
-              <strong>[INDIRIZZO_SEDE]</strong>, P.IVA{" "}
-              <strong>[PARTITA_IVA]</strong>, contattabile all&apos;indirizzo
-              email <strong>[EMAIL_ASSISTENZA]</strong> o al recapito{" "}
-              <strong>[TELEFONO_WHATSAPP]</strong>.
+              <strong>PNEUSTORE 101 SRLS</strong>, con sede legale in{" "}
+              <strong>Via Colle Carnarolo snc, 00039 Zagarolo (RM)</strong>,
+              P.IVA <strong>18267571000</strong> (REA RM-1773094), contattabile
+              all&apos;indirizzo email <strong>info@pneustore101.eu</strong> o al
+              recapito telefonico / WhatsApp <strong>+39 352 217 2933</strong>.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-bold text-[#0F172A]">
-              2. Tipologie di Dati Trattati e Finalità
+            <h2 className="font-display text-xl font-bold uppercase text-[#082839]">
+              2. Dati Trattati, Finalità e Base Giuridica
             </h2>
             <ul className="mt-2 list-disc space-y-1.5 pl-5">
               <li>
-                <strong>Evasione ordini e spedizioni (Art. 6.1.b GDPR):</strong>{" "}
-                nome, cognome, indirizzo di spedizione o officina partner
-                prescelta, email, numero di telefono e dati di fatturazione.
+                <strong>Esecuzione dell&apos;ordine e consegna (Art. 6.1.b GDPR):</strong>{" "}
+                nome, cognome, eventuale ragione sociale, indirizzo di consegna
+                (o preferenza di ritiro presso i magazzini di Roma), email,
+                telefono e dati dell&apos;ordine. Il conferimento è necessario
+                per perfezionare l&apos;acquisto.
               </li>
               <li>
-                <strong>Pagamenti elettronici tramite Stripe:</strong> i dati
-                delle carte di pagamento sono elaborati direttamente da{" "}
-                <em>Stripe Payments Europe, Limited</em> secondo gli standard
-                PCI-DSS Level 1; STORE 101 non memorizza mai numeri di carta sui
-                propri server.
+                <strong>Pagamenti elettronici tramite Stripe:</strong> i dati di
+                pagamento sono elaborati direttamente da{" "}
+                <em>Stripe Payments Europe, Limited</em> secondo gli standard di
+                sicurezza PCI-DSS Level 1; STORE 101 non memorizza mai numeri di
+                carta sui propri server.
               </li>
               <li>
-                <strong>Adempimenti fiscali e PFU (Art. 6.1.c GDPR):</strong>{" "}
-                conservazione contabile e gestione del contributo ambientale PFU
-                obbligatorio per legge.
+                <strong>Obblighi fiscali, contabili e PFU (Art. 6.1.c GDPR):</strong>{" "}
+                fatturazione, tenuta delle scritture contabili e gestione del
+                contributo ambientale PFU di legge.
               </li>
               <li>
-                <strong>Newsletter e promozioni (Art. 6.1.a GDPR):</strong> solo
-                previo consenso esplicito, libero e revocabile in qualsiasi
-                momento.
-              </li>
-              <li>
-                <strong>Assistenza tecnica misure (Art. 6.1.b GDPR):</strong>{" "}
-                dati forniti volontariamente per verificare la compatibilità
-                degli pneumatici con il veicolo.
+                <strong>Assistenza clienti e verifica misura (Art. 6.1.b GDPR):</strong>{" "}
+                gestione delle richieste inviate via modulo web, email o
+                WhatsApp/telefono (il numero telefonico di assistenza può
+                avvalersi di un assistente virtuale IA, con possibilità in ogni
+                momento di richiedere il contatto con un operatore umano).
               </li>
             </ul>
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-bold text-[#0F172A]">
-              3. Periodo di Conservazione
+            <h2 className="font-display text-xl font-bold uppercase text-[#082839]">
+              3. Destinatari e Conservazione
             </h2>
             <p className="mt-2">
-              I dati relativi agli ordini e alla fatturazione sono conservati
-              per 10 anni in conformità agli obblighi civilistici e fiscali
-              italiani. I dati per la newsletter sono conservati fino alla
-              revoca del consenso da parte dell&apos;interessato.
+              I dati strettamente necessari all&apos;evasione dell&apos;ordine
+              possono essere comunicati a fornitori di servizi di pagamento
+              (Stripe), corrieri espressi (Bartolini, GLS), partner logistici e
+              di spedizione diretta e consulenti fiscali. I dati fiscali degli
+              ordini sono conservati per 10 anni ai sensi di legge; i dati delle
+              richieste di assistenza per il tempo necessario a evadere la
+              richiesta.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-lg font-bold text-[#0F172A]">
+            <h2 className="font-display text-xl font-bold uppercase text-[#082839]">
               4. Diritti dell&apos;Interessato
             </h2>
             <p className="mt-2">
-              Ai sensi degli artt. 15–22 del GDPR hai diritto di accedere ai tuoi
-              dati, chiederne la rettifica, la cancellazione, la limitazione del
-              trattamento, la portabilità e di opporti al trattamento o proporre
-              reclamo al Garante per la protezione dei dati personali
-              (www.garanteprivacy.it). Per esercitare i tuoi diritti scrivi a{" "}
-              <strong>[EMAIL_ASSISTENZA]</strong>.
+              Ai sensi degli artt. 15–22 del GDPR hai diritto di chiedere
+              accesso, rettifica, cancellazione, limitazione, portabilità e di
+              opporti al trattamento scrivendo a{" "}
+              <strong>info@pneustore101.eu</strong>, nonché di proporre reclamo
+              al Garante per la protezione dei dati personali
+              (www.garanteprivacy.it).
             </p>
           </section>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3 border-t border-[#E2E8F0] pt-6">
+        <div className="mt-8 flex flex-wrap gap-3 border-t border-[#DCE3E6] pt-6">
           <Link
             href="/cookie-policy"
-            className="inline-flex min-h-[44px] items-center rounded-xl border border-[#E2E8F0] px-4 text-sm font-bold text-[#0F172A] hover:bg-slate-50"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-[#DCE3E6] px-4 text-sm font-bold text-[#082839] hover:bg-[#F3F5F4]"
           >
             Consulta la Cookie Policy
           </Link>
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center rounded-xl bg-[#0052FF] px-5 text-sm font-bold text-white hover:bg-[#003ECC]"
+            className="inline-flex min-h-[44px] items-center rounded-lg bg-[#082839] px-5 text-sm font-bold text-white hover:bg-[#0874BC]"
           >
             Torna a STORE 101
           </Link>

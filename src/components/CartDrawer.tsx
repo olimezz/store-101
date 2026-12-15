@@ -16,7 +16,6 @@ import {
   Minus,
   Plus,
   ShoppingBag,
-  Sparkles,
   Tag,
   Trash2,
   Truck,
@@ -24,7 +23,6 @@ import {
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { LogisticsBadge } from "@/components/LogisticsBadge";
-import { FREE_SHIPPING_THRESHOLD_EUR } from "@/lib/pricing";
 import { cn, formatEur } from "@/lib/utils";
 
 export function CartDrawer() {
@@ -51,13 +49,6 @@ export function CartDrawer() {
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
-
-  const progressPct = Math.min(
-    100,
-    Math.round(
-      (order.subtotalAfterSetDiscountEur / FREE_SHIPPING_THRESHOLD_EUR) * 100
-    )
-  );
 
   const handleApplyPromo = (e: React.FormEvent) => {
     e.preventDefault();
@@ -137,16 +128,16 @@ export function CartDrawer() {
         <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-sm" />
         <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white shadow-2xl focus:outline-none">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[#E2E8F0] px-5 py-4">
+          <div className="flex items-center justify-between border-b border-[#DCE3E6] px-5 py-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F172A] text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#082839] text-[#FFDB27]">
                 <ShoppingBag className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <Dialog.Title className="font-display text-lg font-extrabold text-[#0F172A]">
+                <Dialog.Title className="font-display text-xl font-extrabold uppercase tracking-tight text-[#082839]">
                   Il tuo Carrello
                 </Dialog.Title>
-                <Dialog.Description className="text-xs font-medium tabular-nums text-[#475569]">
+                <Dialog.Description className="text-xs font-medium tabular-nums text-[#4E6472]">
                   {order.totalQuantity}{" "}
                   {order.totalQuantity === 1 ? "articolo" : "articoli"} nel
                   carrello
@@ -157,48 +148,22 @@ export function CartDrawer() {
               <button
                 type="button"
                 aria-label="Chiudi carrello"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#475569] transition-colors hover:bg-slate-100 hover:text-[#0F172A]"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#4E6472] transition-colors hover:bg-[#F3F5F4] hover:text-[#082839]"
               >
                 <X className="h-5 w-5" />
               </button>
             </Dialog.Close>
           </div>
 
-          {/* Free Shipping Progress Bar */}
+          {/* Included Shipping Reassurance Bar */}
           {order.lines.length > 0 ? (
-            <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3">
-              <div className="flex items-center justify-between gap-2 text-xs font-semibold">
-                <span className="inline-flex items-center gap-1.5 text-[#0F172A]">
-                  <Truck className="h-4 w-4 text-[#FF5A1F]" aria-hidden="true" />
-                  {order.freeShippingRemainingEur === 0 ? (
-                    <span className="text-[#10B981]">
-                      Spedizione Express Gratuita sbloccata!
-                    </span>
-                  ) : (
-                    <span>
-                      Aggiungi{" "}
-                      <strong className="tabular-nums text-[#FF5A1F]">
-                        {formatEur(order.freeShippingRemainingEur)}
-                      </strong>{" "}
-                      per la spedizione gratuita
-                    </span>
-                  )}
+            <div className="border-b border-[#DCE3E6] bg-[#DCF0EA]/60 px-5 py-2.5">
+              <p className="inline-flex items-center gap-2 text-xs font-bold text-[#065F46]">
+                <Truck className="h-4 w-4 shrink-0 text-[#1F8A6F]" aria-hidden="true" />
+                <span>
+                  Spedizione con corriere espresso (BRT / GLS) inclusa nel prezzo
                 </span>
-                <span className="tabular-nums text-[#475569]">
-                  {progressPct}%
-                </span>
-              </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#E2E8F0]">
-                <div
-                  className={cn(
-                    "h-full rounded-full transition-all duration-300",
-                    order.freeShippingRemainingEur === 0
-                      ? "bg-[#10B981]"
-                      : "bg-[#FF5A1F]"
-                  )}
-                  style={{ width: `${progressPct}%` }}
-                />
-              </div>
+              </p>
             </div>
           ) : null}
 
@@ -206,20 +171,20 @@ export function CartDrawer() {
           <div className="flex-1 overflow-y-auto px-5 py-4">
             {order.lines.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F8FAFC] text-[#475569] ring-1 ring-[#E2E8F0]">
+                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#F3F5F4] text-[#4E6472] ring-1 ring-[#DCE3E6]">
                   <ShoppingBag className="h-7 w-7" />
                 </div>
-                <p className="mt-4 font-display text-lg font-bold text-[#0F172A]">
+                <p className="mt-4 font-display text-xl font-bold uppercase text-[#082839]">
                   Il carrello è vuoto
                 </p>
-                <p className="mt-1.5 max-w-xs text-sm text-[#475569]">
-                  Cerca la tua misura a prezzo di distribuzione diretta e
-                  approfitta del -5% automatico sul treno completo da 4 gomme.
+                <p className="mt-1.5 max-w-xs text-sm text-[#4E6472]">
+                  Cerca la misura delle tue gomme e acquista online con
+                  spedizione inclusa in tutta Italia.
                 </p>
                 <button
                   type="button"
                   onClick={closeCart}
-                  className="mt-6 min-h-[46px] rounded-xl bg-[#0052FF] px-6 text-sm font-bold text-white hover:bg-[#003ECC]"
+                  className="mt-6 min-h-[46px] rounded-lg bg-[#082839] px-6 text-sm font-bold text-white hover:bg-[#0874BC]"
                 >
                   Esplora il Catalogo
                 </button>
@@ -321,56 +286,50 @@ export function CartDrawer() {
                             </div>
                           </div>
 
-                          {/* Upsell per completare il treno da 4 gomme */}
-                          {line.product.isTire && line.quantity < 4 ? (
-                            <button
-                              type="button"
-                              onClick={() => updateQuantity(line.product.id, 4)}
-                              className="mt-2 inline-flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#FF5A1F]/10 px-3 text-[11px] font-bold text-[#FF5A1F] transition-colors hover:bg-[#FF5A1F] hover:text-white"
-                            >
-                              <Sparkles className="h-3 w-3" />
-                              Completa il treno da 4 gomme e risparmia il 5%
-                            </button>
-                          ) : null}
                         </div>
                       </div>
                     </li>
                   ))}
                 </ul>
 
-                {/* Delivery Mode */}
-                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#475569]">
-                    Destinazione spedizione tracciata
+                {/* Delivery Mode (Corriere vs Ritiro Magazzini Roma CAP 00133 / 00134) */}
+                <div className="rounded-xl border border-[#DCE3E6] bg-[#F3F5F4] p-3.5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#4E6472]">
+                    Modalità di consegna
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setDeliveryMode("home")}
                       className={cn(
-                        "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-bold transition-colors",
+                        "flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-bold transition-colors",
                         deliveryMode === "home"
-                          ? "border-[#0052FF] bg-white text-[#0052FF] shadow-sm"
-                          : "border-[#E2E8F0] bg-transparent text-[#475569]"
+                          ? "border-[#082839] bg-[#082839] text-white shadow-sm"
+                          : "border-[#DCE3E6] bg-white text-[#4E6472]"
                       )}
                     >
                       <Home className="h-4 w-4 shrink-0" />
-                      A casa tua
+                      Corriere (Casa/Gommista)
                     </button>
                     <button
                       type="button"
                       onClick={() => setDeliveryMode("partner-workshop")}
                       className={cn(
-                        "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-bold transition-colors",
+                        "flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-bold transition-colors",
                         deliveryMode === "partner-workshop"
-                          ? "border-[#0052FF] bg-white text-[#0052FF] shadow-sm"
-                          : "border-[#E2E8F0] bg-transparent text-[#475569]"
+                          ? "border-[#082839] bg-[#082839] text-[#FFDB27] shadow-sm"
+                          : "border-[#DCE3E6] bg-white text-[#4E6472]"
                       )}
                     >
                       <Building2 className="h-4 w-4 shrink-0" />
-                      Officina Partner
+                      Ritiro a Roma
                     </button>
                   </div>
+                  <p className="mt-2 text-[11px] leading-relaxed text-[#4E6472]">
+                    {deliveryMode === "partner-workshop"
+                      ? "Ritiro su appuntamento presso i nostri due magazzini logistici a Roma (CAP 00133 e 00134) per gli articoli a magazzino."
+                      : "Consegna con Bartolini o GLS a domicilio oppure presso il tuo gommista di fiducia (inserendo il suo indirizzo nel checkout)."}
+                  </p>
                 </div>
 
                 {/* Split Order Logistics Choice (Magazzino Italia + Import Cina) */}
@@ -530,23 +489,16 @@ export function CartDrawer() {
                   </div>
                 ) : null}
 
-                <div className="flex justify-between text-[#475569]">
-                  <dt>Spedizione Express 24/48h</dt>
-                  <dd
-                    className={cn(
-                      "font-semibold",
-                      order.shippingEur === 0
-                        ? "text-[#10B981]"
-                        : "text-[#0F172A]"
-                    )}
-                  >
+                <div className="flex justify-between text-[#4E6472]">
+                  <dt>Spedizione corriere (BRT / GLS)</dt>
+                  <dd className="font-bold text-[#1F8A6F]">
                     {order.shippingEur === 0
-                      ? "GRATUITA"
+                      ? "INCLUSA"
                       : formatEur(order.shippingEur)}
                   </dd>
                 </div>
 
-                <div className="flex justify-between border-t border-[#E2E8F0] pt-2.5 font-display text-base font-extrabold text-[#0F172A]">
+                <div className="flex justify-between border-t border-[#DCE3E6] pt-2.5 font-display text-lg font-extrabold text-[#082839]">
                   <dt>Totale IVA inclusa</dt>
                   <dd>{formatEur(order.grandTotalEur)}</dd>
                 </div>
@@ -606,7 +558,7 @@ export function CartDrawer() {
                 type="button"
                 disabled={checkoutLoading}
                 onClick={handleCheckout}
-                className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#0052FF] px-5 text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_12px_24px_-6px_rgba(0,82,255,0.5)] transition-colors hover:bg-[#003ECC] disabled:opacity-60"
+                className="mt-4 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-lg bg-[#FFDB27] px-5 text-sm font-extrabold uppercase tracking-wider text-[#051C2B] shadow-md transition-colors hover:bg-[#F3C93D] disabled:opacity-60"
               >
                 {checkoutLoading ? (
                   <>
@@ -616,7 +568,7 @@ export function CartDrawer() {
                 ) : (
                   <>
                     <Lock className="h-4 w-4" aria-hidden="true" />
-                    <span>Procedi al Pagamento Stripe</span>
+                    <span>Procedi al Checkout Sicuro</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </>
                 )}

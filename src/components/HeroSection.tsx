@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, CheckCircle2, SlidersHorizontal, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement | null>(null);
@@ -12,9 +12,8 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  // Solo proprietà GPU-accelerated (transform)
-  const tireY = useTransform(scrollYProgress, [0, 1], [0, 42]);
-  const tireScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+  const tireY = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const tireScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
 
   const scrollTo = (id: string, focusId?: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -28,100 +27,112 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative overflow-hidden bg-[#0F172A] pb-20 pt-10 text-white sm:pb-28 sm:pt-14 lg:pb-32 lg:pt-16"
+      className="relative overflow-hidden bg-[#051C2B] pb-20 pt-10 text-white sm:pb-28 sm:pt-14 lg:pb-32 lg:pt-16"
     >
-      {/* Dynamic Metallic Anthracite + Electric Blue + Silver Ambient Gradient */}
+      {/* Store105 Deep Petrol Radial Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(60% 75% at 78% 42%, rgba(29, 78, 216, 0.58) 0%, rgba(15, 23, 42, 0.1) 58%, rgba(15, 23, 42, 1) 100%), radial-gradient(35% 40% at 88% 18%, rgba(226, 232, 240, 0.24) 0%, rgba(15, 23, 42, 0) 70%), linear-gradient(125deg, #0F172A 0%, #111C38 52%, #1D4ED8 100%)",
+            "radial-gradient(ellipse at 76% 48%, rgba(16, 74, 105, 0.92) 0%, rgba(8, 40, 57, 0.35) 52%, rgba(5, 28, 43, 1) 100%)",
         }}
       />
 
-      {/* Subtle architectural tech grid */}
+      {/* Store105 80px Architectural Grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
+            "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+          backgroundSize: "80px 80px",
         }}
       />
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-        {/* Left Content Column */}
+        {/* Left Editorial Column */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="lg:col-span-6"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            <Zap className="h-3.5 w-3.5 text-[#FF5A1F]" aria-hidden="true" />
-            <span>Distribuzione Diretta Pneumatici</span>
-            <span className="rounded-full bg-[#FF5A1F] px-2 py-0.5 text-[10px] font-extrabold text-white">
-              -5% SU 4 GOMME
-            </span>
-          </div>
-
-          <h1
-            className="mt-5 font-display font-extrabold uppercase leading-[1.06] tracking-[-0.025em] text-white"
-            style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
-          >
-            I migliori pneumatici,{" "}
-            <span className="bg-gradient-to-r from-[#60A5FA] via-[#E2E8F0] to-white bg-clip-text text-transparent">
-              al miglior prezzo online
-            </span>
-          </h1>
-
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Dalla nostra rete di distribuzione europea direttamente a casa tua o
-            dal tuo gommista di fiducia. Gomme per Auto, 4&times;4/SUV e
-            Trasporto Leggero dei migliori marchi, con disponibilità reale e
-            tracciabilità completa dell&apos;ordine.
+          <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-[#C2D0D7]">
+            <span
+              aria-hidden="true"
+              className="inline-block h-1.5 w-1.5 bg-[#FFDB27]"
+            />
+            <span>STORE 101 &middot; PNEUMATICI ONLINE</span>
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <h1
+            className="mt-5 font-display font-bold uppercase leading-[0.98] tracking-[-0.02em] text-white"
+            style={{ fontSize: "clamp(2.85rem, 6vw, 5.1rem)" }}
+          >
+            La gomma giusta.
+            <br />
+            <span className="text-[#FFDB27]">Pronta per la tua strada.</span>
+          </h1>
+
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#BDCCD4] sm:text-lg">
+            Acquista online pneumatici per la tua auto, SUV 4&times;4 o furgone
+            con prezzi chiari IVA inclusa. Dalla gamma{" "}
+            <strong className="font-semibold text-white">DELMAX</strong> in
+            pronta consegna ai grandi marchi internazionali, spediti a casa tua
+            o ritirabili a Roma.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
             <button
               type="button"
               onClick={() => scrollTo("configuratore-misure", "tire-size-input")}
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#0052FF] px-7 text-sm font-bold uppercase tracking-wide text-white shadow-[0_12px_28px_-6px_rgba(0,82,255,0.55)] transition-colors hover:bg-[#003ECC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex min-h-[52px] items-center justify-between gap-5 rounded-lg bg-[#FFDB27] px-6 text-sm font-bold uppercase tracking-wider text-[#051C2B] shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#FFE765] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <SlidersHorizontal className="h-4 w-4 text-white" aria-hidden="true" />
               <span>Cerca per Misura</span>
+              <ArrowUpRight className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
             </button>
 
             <button
               type="button"
-              onClick={() => scrollTo("catalogo")}
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 text-sm font-bold uppercase tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              onClick={() => scrollTo("delmax")}
+              className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-lg border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:border-[#FFDB27]/60 hover:text-[#FFDB27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <span>Sfoglia il Catalogo</span>
-              <ArrowRight className="h-4 w-4 text-[#FF5A1F]" aria-hidden="true" />
+              <span>Scopri la gamma DELMAX</span>
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-medium text-slate-300 sm:text-sm">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-medium text-[#BDCCD4] sm:text-sm">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
-              DOT fresco garantito (&lt; 12 mesi)
+              <CheckCircle2 className="h-4 w-4 text-[#FFDB27]" aria-hidden="true" />
+              Spedizione inclusa in tutta Italia (BRT / GLS)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
-              Spedizione tracciata 24/48h
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
-              Servizio Privati, Officine &amp; Flotte
+              <MapPin className="h-4 w-4 text-[#FFDB27]" aria-hidden="true" />
+              Consegna 24/48h nel Lazio &amp; ritiro a Roma
             </span>
           </div>
         </motion.div>
 
-        {/* Right Visual Column: 3D HD Tire Render with Scroll Parallax */}
+        {/* Right Visual Column with Concentric Orbits + 101 Watermark */}
         <div className="relative lg:col-span-6">
+          {/* Concentric Orbits & Watermark (Direct Heritage from Store 105) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#6F9EBA]/20 sm:h-[520px] sm:w-[520px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#6F9EBA]/15 sm:h-[410px] sm:w-[410px]"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-3 -top-10 select-none font-display text-[130px] font-extrabold leading-none text-white/[0.04] sm:text-[180px]"
+          >
+            101
+          </span>
+
           <motion.div
             style={{ y: tireY, scale: tireScale }}
             initial={{ opacity: 0, scale: 0.96 }}
@@ -129,58 +140,77 @@ export function HeroSection() {
             transition={{ duration: 0.55, ease: "easeOut" }}
             className="relative mx-auto max-w-xl will-change-transform lg:max-w-none"
           >
-            {/* Electric-blue & metallic silver rim aura */}
-            <div
-              aria-hidden="true"
-              className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#0052FF]/35 via-[#E2E8F0]/15 to-[#FF5A1F]/20 blur-2xl"
-            />
-
-            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#0F172A]/80 shadow-2xl">
+            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#082839]/90 shadow-2xl">
               <div className="relative aspect-[16/10] w-full">
                 <Image
                   src="/images/hero-tire.jpg"
-                  alt="Pneumatico sportivo ad alte prestazioni STORE 101"
+                  alt="Pneumatici auto, SUV e furgoni — STORE 101"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                {/* Soft bottom vignette for badge legibility */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#051C2B]/90 via-[#051C2B]/20 to-transparent"
                 />
+                <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+                  <div>
+                    <span className="inline-block rounded bg-[#FFDB27] px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#051C2B]">
+                      DELMAX &amp; MULTIMARCA
+                    </span>
+                    <p className="mt-1 font-display text-lg font-bold uppercase tracking-wide text-white">
+                      Precisione in ogni dettaglio
+                    </p>
+                  </div>
+                  <span className="font-mono text-[11px] font-semibold tracking-widest text-[#BDCCD4]">
+                    01 &mdash; STORE 101
+                  </span>
+                </div>
               </div>
 
-              {/* Floating performance telemetry strip */}
-              <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#0F172A]/90 px-4 py-3 text-center backdrop-blur-md">
+              {/* Truthful B2C Service Telemetry Strip */}
+              <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#051C2B]/95 px-3 py-3 text-center">
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                    Bagnato UE
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A2B9C6] sm:text-[11px]">
+                    Corriere Italia
                   </p>
-                  <p className="mt-0.5 font-display text-sm font-extrabold tabular-nums text-white sm:text-base">
-                    Classe A
+                  <p className="mt-0.5 font-display text-base font-bold uppercase tracking-wide text-white sm:text-lg">
+                    4–7 gg lav.
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                    Officine Italia
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A2B9C6] sm:text-[11px]">
+                    Lazio &amp; Roma
                   </p>
-                  <p className="mt-0.5 font-display text-sm font-extrabold tabular-nums text-white sm:text-base">
-                    1.200+
+                  <p className="mt-0.5 font-display text-base font-bold uppercase tracking-wide text-[#FFDB27] sm:text-lg">
+                    24/48 ore
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                    Sconto Treno 4
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A2B9C6] sm:text-[11px]">
+                    Prezzi Chiari
                   </p>
-                  <p className="mt-0.5 font-display text-sm font-extrabold tabular-nums text-[#FF5A1F] sm:text-base">
-                    -5% Auto
+                  <p className="mt-0.5 font-display text-base font-bold uppercase tracking-wide text-white sm:text-lg">
+                    IVA &amp; Sped. Incl.
                   </p>
                 </div>
               </div>
             </div>
           </motion.div>
+        </div>
+      </div>
+
+      {/* Bottom Vehicle Direction Strip (Coherent with Store105 .hero-bottom) */}
+      <div className="relative mx-auto mt-10 hidden max-w-7xl items-center justify-between border-t border-white/10 px-4 pt-5 text-xs uppercase tracking-[0.16em] text-[#A2B9C6] sm:flex sm:px-6 lg:px-8">
+        <span className="font-semibold text-white/80">
+          Pneumatici per ogni tua guida
+        </span>
+        <div className="flex items-center gap-6 font-medium">
+          <span>Autovetture</span>
+          <span>SUV / 4&times;4</span>
+          <span>Quattro Stagioni &amp; Invernali</span>
+          <span>Furgoni &amp; Van</span>
         </div>
       </div>
     </section>

@@ -101,8 +101,8 @@ export function CheckoutSuccessClient({
               </p>
               <p className="mt-1 font-semibold text-[#0F172A]">
                 {summary.deliveryMode === "partner-workshop"
-                  ? "Consegna presso Officina Partner"
-                  : "Spedizione Express a domicilio (24/48h)"}
+                  ? "Ritiro su appuntamento — Magazzino Roma (00133 / 00134)"
+                  : "Spedizione Corriere Espresso (BRT / GLS)"}
               </p>
             </div>
           </div>

@@ -6,7 +6,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
-  CalendarCheck2,
   Check,
   CheckCircle2,
   RotateCcw,
@@ -19,10 +18,7 @@ import { evaluateProductLogistics, type Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { EuEnergyLabel, SeasonBadge } from "@/components/SeasonBadge";
 import { LogisticsBadge } from "@/components/LogisticsBadge";
-import {
-  FULL_SET_DISCOUNT_RATE,
-  PFU_FEE_PER_TIRE_EUR,
-} from "@/lib/pricing";
+import { PFU_FEE_PER_TIRE_EUR } from "@/lib/pricing";
 import { cn, formatEur } from "@/lib/utils";
 
 export function ProductDetailClient({
@@ -36,13 +32,10 @@ export function ProductDetailClient({
   const [quantity, setQuantity] = useState<number>(product.isTire ? 4 : 1);
   const [added, setAdded] = useState(false);
 
-  const qualifiesSetDiscount = product.isTire && quantity >= 4;
+  const isDelmax = product.brand.toUpperCase() === "DELMAX";
   const lineGross = product.priceEur * quantity;
-  const setDiscount = qualifiesSetDiscount
-    ? lineGross * FULL_SET_DISCOUNT_RATE
-    : 0;
   const pfuTotal = product.isTire ? PFU_FEE_PER_TIRE_EUR * quantity : 0;
-  const estimatedTotal = lineGross - setDiscount + pfuTotal;
+  const estimatedTotal = lineGross + pfuTotal;
   const logistics = evaluateProductLogistics(
     product.stockItalia,
     product.stockCina,
@@ -65,7 +58,7 @@ export function ProductDetailClient({
         {/* Breadcrumb */}
         <Link
           href="/#catalogo"
-          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#475569] transition-colors hover:text-[#0052FF]"
+          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#4E6472] transition-colors hover:text-[#0874BC]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Torna al catalogo STORE 101
@@ -75,10 +68,17 @@ export function ProductDetailClient({
         <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Image Gallery Box */}
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-card sm:p-10">
+            <div className="relative overflow-hidden rounded-2xl border border-[#DCE3E6] bg-white p-6 shadow-card sm:p-10">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F172A] font-display text-sm font-extrabold tabular-nums text-white">
+                  <span
+                    className={cn(
+                      "flex h-8 min-w-[34px] items-center justify-center rounded px-2 font-mono text-xs font-bold tabular-nums",
+                      isDelmax
+                        ? "bg-[#082839] text-[#FFDB27]"
+                        : "bg-[#F3F5F4] text-[#082839]"
+                    )}
+                  >
                     {product.badgeNumber}
                   </span>
                   <SeasonBadge
@@ -86,9 +86,9 @@ export function ProductDetailClient({
                     label={product.seasonLabel}
                   />
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#FF5A1F]/10 px-3 py-1 text-xs font-bold text-[#FF5A1F]">
-                  <Truck className="h-3.5 w-3.5" aria-hidden="true" />
-                  {product.shippingBadge}
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#F3F5F4] px-3 py-1 text-xs font-bold text-[#082839]">
+                  <Truck className="h-3.5 w-3.5 text-[#0874BC]" aria-hidden="true" />
+                  Spedizione inclusa
                 </span>
               </div>
 
@@ -104,8 +104,8 @@ export function ProductDetailClient({
               </div>
 
               {product.euLabel ? (
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#475569]">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE3E6] pt-5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#4E6472]">
                     Etichetta Energetica UE 2020/740
                   </span>
                   <EuEnergyLabel euLabel={product.euLabel} compact={false} />
@@ -116,81 +116,86 @@ export function ProductDetailClient({
 
           {/* Info & Purchase Column */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-card sm:p-8">
+            <div className="rounded-2xl border border-[#DCE3E6] bg-white p-6 shadow-card sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-sm font-extrabold uppercase tracking-wider text-[#0052FF]">
+                <span
+                  className={cn(
+                    "text-sm font-extrabold uppercase tracking-wider",
+                    isDelmax
+                      ? "rounded bg-[#082839] px-2.5 py-0.5 text-[#FFDB27]"
+                      : "text-[#0874BC]"
+                  )}
+                >
                   {product.brand}
                 </span>
-                <div className="inline-flex items-center gap-1.5 text-sm font-bold tabular-nums text-[#0F172A]">
-                  <Star className="h-4 w-4 fill-[#F59E0B] text-[#F59E0B]" />
-                  <span>{product.rating.toFixed(1)}</span>
-                  <span className="font-medium text-[#475569]">
-                    ({product.reviewCount} recensioni verificate)
-                  </span>
-                </div>
+                {product.reviewCount > 0 ? (
+                  <div className="inline-flex items-center gap-1.5 text-sm font-bold tabular-nums text-[#082839]">
+                    <Star className="h-4 w-4 fill-[#F59E0B] text-[#F59E0B]" />
+                    <span>{product.rating.toFixed(1)}</span>
+                    <span className="font-medium text-[#4E6472]">
+                      ({product.reviewCount} valutazioni)
+                    </span>
+                  </div>
+                ) : null}
               </div>
 
               <h1
-                className="mt-2 font-display font-extrabold tracking-[-0.02em] text-[#0F172A]"
-                style={{ fontSize: "clamp(1.65rem, 3vw, 2.35rem)" }}
+                className="mt-2 font-display font-extrabold uppercase tracking-tight text-[#082839]"
+                style={{ fontSize: "clamp(1.85rem, 3.2vw, 2.6rem)" }}
               >
                 {product.model}
               </h1>
 
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold tabular-nums text-[#475569]">
-                <span className="rounded-lg bg-[#0F172A] px-3 py-1 font-bold text-white">
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold tabular-nums text-[#4E6472]">
+                <span className="rounded bg-[#082839] px-3 py-1 font-mono font-bold text-[#FFDB27]">
                   {product.sizeLabel}
                 </span>
                 {product.loadSpeedIndex ? (
-                  <span className="rounded-lg bg-[#F8FAFC] px-3 py-1 text-[#0F172A] ring-1 ring-[#E2E8F0]">
+                  <span className="rounded bg-[#F3F5F4] px-3 py-1 font-mono text-[#082839] ring-1 ring-[#DCE3E6]">
                     Indice {product.loadSpeedIndex}
                   </span>
                 ) : null}
-                <span className="rounded-lg bg-emerald-50 px-3 py-1 text-emerald-700">
-                  {product.dotGuarantee}
-                </span>
+                {product.dotGuarantee ? (
+                  <span className="rounded bg-[#DCF0EA] px-3 py-1 text-[#065F46]">
+                    {product.dotGuarantee}
+                  </span>
+                ) : null}
               </div>
 
               <div className="mt-3">
                 <LogisticsBadge logistics={logistics} />
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#475569] sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-[#4E6472] sm:text-base">
                 {product.description}
               </p>
 
               {/* Pricing */}
-              <div className="mt-6 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+              <div className="mt-6 rounded-xl border border-[#DCE3E6] bg-[#F3F5F4]/70 p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <div className="flex items-baseline gap-2.5">
-                      <span className="font-display text-3xl font-extrabold tabular-nums text-[#0F172A]">
+                      <span className="font-display text-3xl font-extrabold tabular-nums text-[#082839]">
                         {formatEur(product.priceEur)}
                       </span>
                       {product.compareAtEur ? (
-                        <span className="text-sm font-medium tabular-nums text-[#475569] line-through">
+                        <span className="text-sm font-medium tabular-nums text-[#4E6472] line-through">
                           {formatEur(product.compareAtEur)}
                         </span>
                       ) : null}
                     </div>
-                    <p className="mt-0.5 text-xs text-[#475569]">
-                      Prezzo unitario IVA inclusa{" "}
+                    <p className="mt-0.5 text-xs text-[#4E6472]">
+                      Prezzo unitario IVA e spedizione incluse{" "}
                       {product.isTire
-                        ? "• +€3,50/cad. contributo PFU obbligatorio"
+                        ? "• +€3,50/cad. contributo PFU di legge"
                         : "• esente PFU"}
                     </p>
                   </div>
-
-                  {qualifiesSetDiscount ? (
-                    <span className="rounded-full bg-[#10B981] px-3 py-1 text-xs font-extrabold uppercase text-white">
-                      -5% Treno Completo
-                    </span>
-                  ) : null}
                 </div>
 
                 {/* Quantity selector */}
                 <div className="mt-5">
-                  <span className="block text-xs font-bold uppercase tracking-wider text-[#475569]">
+                  <span className="block text-xs font-bold uppercase tracking-wider text-[#4E6472]">
                     Seleziona quantità
                   </span>
                   <div className="mt-2 grid grid-cols-3 gap-2.5">
@@ -203,10 +208,10 @@ export function ProductDetailClient({
                           type="button"
                           onClick={() => setQuantity(qty)}
                           className={cn(
-                            "flex min-h-[52px] flex-col items-center justify-center rounded-xl border text-sm font-bold tabular-nums transition-colors",
+                            "flex min-h-[50px] flex-col items-center justify-center rounded-lg border text-sm font-bold tabular-nums transition-colors",
                             active
-                              ? "border-[#FF5A1F] bg-[#FF5A1F]/10 text-[#0F172A] ring-1 ring-[#FF5A1F]"
-                              : "border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0052FF]/40"
+                              ? "border-[#082839] bg-[#082839] text-white"
+                              : "border-[#DCE3E6] bg-white text-[#4E6472] hover:border-[#0874BC]"
                           )}
                         >
                           <span>
@@ -218,8 +223,13 @@ export function ProductDetailClient({
                               : "pz"}
                           </span>
                           {isFour ? (
-                            <span className="mt-0.5 rounded bg-[#FF5A1F] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
-                              RISPARMIA 5%
+                            <span
+                              className={cn(
+                                "text-[10px] font-extrabold uppercase",
+                                active ? "text-[#FFDB27]" : "text-[#0874BC]"
+                              )}
+                            >
+                              TRENO COMPLETO
                             </span>
                           ) : null}
                         </button>
@@ -229,22 +239,20 @@ export function ProductDetailClient({
                 </div>
 
                 {/* Order total preview */}
-                <div className="mt-4 space-y-1 border-t border-[#E2E8F0] pt-3.5 text-xs tabular-nums text-[#475569]">
-                  {setDiscount > 0 ? (
-                    <div className="flex justify-between font-bold text-[#10B981]">
-                      <span>Sconto automatico treno da 4 (-5%)</span>
-                      <span>-{formatEur(setDiscount)}</span>
-                    </div>
-                  ) : null}
+                <div className="mt-4 space-y-1 border-t border-[#DCE3E6] pt-3.5 text-xs tabular-nums text-[#4E6472]">
+                  <div className="flex justify-between">
+                    <span>Spedizione corriere (BRT / GLS)</span>
+                    <span className="font-bold text-[#1F8A6F]">INCLUSA</span>
+                  </div>
                   {pfuTotal > 0 ? (
                     <div className="flex justify-between">
                       <span>Contributo PFU ({quantity} &times; €3,50)</span>
-                      <span className="font-semibold text-[#0F172A]">
+                      <span className="font-semibold text-[#082839]">
                         {formatEur(pfuTotal)}
                       </span>
                     </div>
                   ) : null}
-                  <div className="flex justify-between pt-1 font-display text-base font-extrabold text-[#0F172A]">
+                  <div className="flex justify-between pt-1 font-display text-lg font-extrabold text-[#082839]">
                     <span>Totale selezione</span>
                     <span>{formatEur(estimatedTotal)}</span>
                   </div>
@@ -254,13 +262,14 @@ export function ProductDetailClient({
                 <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <motion.button
                     type="button"
-                    whileTap={{ scale: 0.98 }}
+                    disabled={!logistics.canFulfill}
+                    whileTap={logistics.canFulfill ? { scale: 0.98 } : undefined}
                     onClick={() => handleAdd(false)}
                     className={cn(
-                      "flex min-h-[52px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold uppercase tracking-wide text-white transition-colors",
+                      "flex min-h-[50px] items-center justify-center gap-2 rounded-lg px-5 text-sm font-extrabold uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500",
                       added
-                        ? "bg-[#10B981]"
-                        : "bg-[#0052FF] hover:bg-[#003ECC]"
+                        ? "bg-[#1F8A6F] text-white"
+                        : "bg-[#FFDB27] text-[#051C2B] hover:bg-[#F3C93D]"
                     )}
                   >
                     {added ? (
@@ -278,45 +287,48 @@ export function ProductDetailClient({
 
                   <button
                     type="button"
+                    disabled={!logistics.canFulfill}
                     onClick={() => handleAdd(true)}
-                    className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 text-sm font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-slate-800"
+                    className="flex min-h-[50px] items-center justify-center gap-2 rounded-lg bg-[#082839] px-5 text-sm font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-[#0874BC] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
                   >
-                    Acquista con Stripe
+                    Acquista Ora
                   </button>
                 </div>
               </div>
 
               {/* Technical Highlights */}
-              <div className="mt-6">
-                <h2 className="font-display text-sm font-extrabold uppercase tracking-wider text-[#0F172A]">
-                  Punti di forza tecnici
-                </h2>
-                <ul className="mt-3 space-y-2.5">
-                  {product.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-[#475569]"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {product.highlights.length > 0 ? (
+                <div className="mt-6">
+                  <h2 className="font-display text-base font-bold uppercase tracking-wider text-[#082839]">
+                    Caratteristiche del modello
+                  </h2>
+                  <ul className="mt-3 space-y-2.5">
+                    {product.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-sm text-[#4E6472]"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1F8A6F]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
               {/* Guarantee mini-strip */}
-              <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#E2E8F0] pt-5 text-xs text-[#475569] sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#DCE3E6] pt-5 text-xs text-[#4E6472] sm:grid-cols-3">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-[#0052FF]" />
+                  <Truck className="h-4 w-4 text-[#0874BC]" />
+                  <span>Spedizione inclusa</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-[#1F8A6F]" />
                   <span>Garanzia Legale 24 mesi</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CalendarCheck2 className="h-4 w-4 text-[#10B981]" />
-                  <span>DOT recente &lt; 12 mesi</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <RotateCcw className="h-4 w-4 text-[#0EA5E9]" />
-                  <span>Reso facile 14 giorni</span>
+                  <RotateCcw className="h-4 w-4 text-[#082839]" />
+                  <span>Recesso 14 giorni</span>
                 </div>
               </div>
             </div>
@@ -326,7 +338,7 @@ export function ProductDetailClient({
         {/* Related Products */}
         {relatedProducts.length > 0 ? (
           <section className="mt-14">
-            <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#0F172A]">
+            <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#082839]">
               Alternative consigliate
             </h2>
             <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -334,9 +346,9 @@ export function ProductDetailClient({
                 <Link
                   key={rel.id}
                   href={`/prodotti/${rel.slug}`}
-                  className="flex items-center gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:border-[#0052FF]/40 hover:shadow-card-hover"
+                  className="flex items-center gap-4 rounded-xl border border-[#DCE3E6] bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:border-[#0874BC] hover:shadow-card-hover"
                 >
-                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-white">
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#F3F5F4]/60">
                     <Image
                       src={rel.image}
                       alt={`${rel.brand} ${rel.model}`}
@@ -346,16 +358,16 @@ export function ProductDetailClient({
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-extrabold uppercase text-[#0052FF]">
+                    <p className="text-[11px] font-extrabold uppercase text-[#0874BC]">
                       {rel.brand}
                     </p>
-                    <p className="truncate font-display text-sm font-bold text-[#0F172A]">
+                    <p className="truncate font-display text-base font-bold uppercase text-[#082839]">
                       {rel.model}
                     </p>
-                    <p className="text-xs tabular-nums text-[#475569]">
+                    <p className="font-mono text-xs tabular-nums text-[#4E6472]">
                       {rel.sizeLabel} &bull; {rel.seasonLabel}
                     </p>
-                    <p className="mt-1 font-display text-base font-extrabold tabular-nums text-[#0F172A]">
+                    <p className="mt-1 font-display text-lg font-extrabold tabular-nums text-[#082839]">
                       {formatEur(rel.priceEur)}
                     </p>
                   </div>
@@ -366,24 +378,25 @@ export function ProductDetailClient({
         ) : null}
       </div>
 
-      {/* Sticky Bottom Bar Mobile (Pagina Dettaglio Prodotto) */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E2E8F0] bg-white/95 px-4 py-3 shadow-[0_-10px_28px_rgba(15,23,42,0.14)] backdrop-blur-md lg:hidden">
+      {/* Sticky Bottom Bar Mobile */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DCE3E6] bg-white/95 px-4 py-3 shadow-[0_-10px_28px_rgba(5,28,43,0.14)] backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#475569]">
-              Totale ({quantity} {product.isTire ? "gomme" : "pz"})
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4E6472]">
+              Totale ({quantity} {product.isTire ? "gomme" : "pz"}) &bull; Sped. incl.
             </p>
-            <p className="font-display text-lg font-extrabold tabular-nums text-[#0F172A]">
+            <p className="font-display text-xl font-extrabold tabular-nums text-[#082839]">
               {formatEur(estimatedTotal)}
             </p>
           </div>
           <button
             type="button"
+            disabled={!logistics.canFulfill}
             onClick={() => handleAdd(true)}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#0052FF] px-5 text-xs font-extrabold uppercase tracking-wide text-white shadow-md hover:bg-[#003ECC]"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#FFDB27] px-5 text-xs font-extrabold uppercase tracking-wider text-[#051C2B] shadow-sm hover:bg-[#F3C93D] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
           >
             <ShoppingCart className="h-4 w-4" />
-            <span>Aggiungi al Carrello</span>
+            <span>Aggiungi</span>
           </button>
         </div>
       </div>
