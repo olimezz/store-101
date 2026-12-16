@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpDown,
@@ -11,6 +11,7 @@ import {
   ShoppingCart,
 } from "lucide-react";
 import {
+  isAllFilterValue,
   useCatalogFilter,
   type CategoryNavKey,
   type SortOption,
@@ -21,29 +22,23 @@ import { ProductCard } from "@/components/ProductCard";
 import { SeasonBadge, EuEnergyLabel } from "@/components/SeasonBadge";
 import { LogisticsBadge } from "@/components/LogisticsBadge";
 import { SupportModal } from "@/components/SupportModal";
+import {
+  buildBrandSelectOptions,
+  FinderSelect,
+  SEASON_SELECT_OPTIONS,
+} from "@/components/TireFinderBar";
 import { TireImage } from "@/components/TireImage";
 import { cn, formatEur } from "@/lib/utils";
 
-const QUICK_PILLS: { key: CategoryNavKey; label: string; activeClass: string }[] = [
+const VEHICLE_PILLS: {
+  key: "tutti" | "auto" | "suv-furgo";
+  label: string;
+  activeClass: string;
+}[] = [
   {
     key: "tutti",
-    label: "Tutti",
+    label: "Tutti i veicoli",
     activeClass: "bg-[#082839] text-white border-[#082839]",
-  },
-  {
-    key: "estivi",
-    label: "Estivi",
-    activeClass: "bg-[#FEF3C7] text-[#92400E] border-[#D97706]",
-  },
-  {
-    key: "invernali",
-    label: "Invernali",
-    activeClass: "bg-[#E0F2FE] text-[#082839] border-[#0874BC]",
-  },
-  {
-    key: "4-stagioni",
-    label: "4 Stagioni",
-    activeClass: "bg-[#DCF0EA] text-[#065F46] border-[#1F8A6F]",
   },
   {
     key: "auto",
@@ -56,6 +51,12 @@ const QUICK_PILLS: { key: CategoryNavKey; label: string; activeClass: string }[]
     activeClass: "bg-[#0874BC] text-white border-[#0874BC]",
   },
 ];
+
+const SEASON_CHIP_LABELS: Record<string, string> = {
+  estivi: "Estivi",
+  invernali: "Invernali",
+  "4-stagioni": "4 Stagioni",
+};
 
 function CompactProductRow({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -205,6 +206,16 @@ export function CatalogSection() {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [supportOpen, setSupportOpen] = useState(false);
 
+  const brandOptions = useMemo(
+    () => buildBrandSelectOptions(products),
+    [products]
+  );
+
+  const activeVehicleKey: "tutti" | "auto" | "suv-furgo" =
+    filters.category === "auto" || filters.category === "suv-furgo"
+      ? filters.category
+      : "tutti";
+
   const visibleProducts =
     hasActiveFilters || showAll
       ? filteredProducts
@@ -299,47 +310,147 @@ export function CatalogSection() {
         </div>
       </div>
 
-      {/* Category Quick Filter Pills */}
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        {QUICK_PILLS.map((pill) => {
-          const active = filters.category === pill.key;
-          return (
+      {/* Catalog Filter Bar: "Più marchi, un solo negozio" + Stagione & Marca dropdowns + Veicolo */}
+      <div className="mt-6 rounded-xl border border-[#DCE3E6] bg-white p-4 shadow-card sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0874BC]">
+            Più marchi, un solo negozio &bull; Filtra il catalogo
+          </span>
+          {hasActiveFilters ? (
             <button
-              key={pill.key}
               type="button"
-              onClick={() => setCategoryNav(pill.key)}
-              className={cn(
-                "min-h-[40px] rounded-lg border px-4 text-xs font-bold transition-colors sm:text-sm",
-                active
-                  ? pill.activeClass
-                  : "border-[#DCE3E6] bg-white text-[#4E6472] hover:border-[#082839] hover:text-[#082839]"
-              )}
+              onClick={resetFilters}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#082839] transition-colors hover:text-[#0874BC]"
             >
-              {pill.label}
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              Azzera tutti i filtri
             </button>
-          );
-        })}
+          ) : null}
+        </div>
 
-        {filters.brand !== "all" ? (
-          <button
-            type="button"
-            onClick={() => setFilter("brand", "all")}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#082839] px-3.5 text-xs font-bold uppercase text-[#FFDB27]"
-          >
-            <span>Marca: {filters.brand}</span>
-            <span aria-hidden="true">&times;</span>
-          </button>
-        ) : null}
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+          <FinderSelect
+            id="catalog-season"
+            label="Stagione"
+            value={filters.season}
+            onValueChange={(val) => setFilter("season", val)}
+            allLabel="Tutte"
+            options={SEASON_SELECT_OPTIONS}
+            className="lg:col-span-3"
+          />
+
+          <FinderSelect
+            id="catalog-brand"
+            label="Marca"
+            value={filters.brand}
+            onValueChange={(val) => setFilter("brand", val)}
+            allLabel="Tutte le Marche"
+            options={brandOptions}
+            className="lg:col-span-4"
+          />
+
+          <div className="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#4E6472]">
+              Tipologia Veicolo
+            </span>
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Filtra per tipologia veicolo"
+            >
+              {VEHICLE_PILLS.map((pill) => {
+                const active = activeVehicleKey === pill.key;
+                return (
+                  <button
+                    key={pill.key}
+                    type="button"
+                    onClick={() =>
+                      setCategoryNav(pill.key as CategoryNavKey)
+                    }
+                    className={cn(
+                      "min-h-[46px] flex-1 rounded-lg border px-3.5 text-xs font-bold transition-colors sm:text-sm",
+                      active
+                        ? pill.activeClass
+                        : "border-[#DCE3E6] bg-[#F3F5F4] text-[#4E6472] hover:border-[#082839] hover:bg-white hover:text-[#082839]"
+                    )}
+                  >
+                    {pill.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
 
         {hasActiveFilters ? (
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#082839]/25 bg-white px-3.5 text-xs font-bold text-[#082839] transition-colors hover:bg-[#082839] hover:text-white sm:text-sm"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Rimuovi filtri
-          </button>
+          <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-[#DCE3E6] pt-3.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#4E6472]">
+              Filtri attivi:
+            </span>
+
+            {filters.tireSize.trim().length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setFilter("tireSize", "")}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#0874BC] px-3 font-mono text-xs font-bold text-white"
+              >
+                <span>Misura: {filters.tireSize}</span>
+                <span aria-hidden="true">&times;</span>
+              </button>
+            ) : null}
+
+            {!isAllFilterValue(filters.season) ? (
+              <button
+                type="button"
+                onClick={() => setFilter("season", "all")}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#DCF0EA] px-3 text-xs font-bold text-[#065F46]"
+              >
+                <span>
+                  Stagione:{" "}
+                  {SEASON_CHIP_LABELS[filters.season] ?? filters.season}
+                </span>
+                <span aria-hidden="true">&times;</span>
+              </button>
+            ) : null}
+
+            {!isAllFilterValue(filters.brand) ? (
+              <button
+                type="button"
+                onClick={() => setFilter("brand", "all")}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#082839] px-3 text-xs font-bold uppercase text-[#FFDB27]"
+              >
+                <span>Marca: {filters.brand}</span>
+                <span aria-hidden="true">&times;</span>
+              </button>
+            ) : null}
+
+            {activeVehicleKey !== "tutti" ? (
+              <button
+                type="button"
+                onClick={() => setCategoryNav("tutti")}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#F3F5F4] px-3 text-xs font-bold text-[#082839] ring-1 ring-[#DCE3E6]"
+              >
+                <span>
+                  Veicolo:{" "}
+                  {activeVehicleKey === "auto"
+                    ? "Autovetture"
+                    : "SUV, 4×4 & Furgoni"}
+                </span>
+                <span aria-hidden="true">&times;</span>
+              </button>
+            ) : null}
+
+            {filters.search.trim().length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setFilter("search", "")}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#082839]/10 px-3 text-xs font-bold text-[#082839]"
+              >
+                <span>Ricerca: &ldquo;{filters.search.trim()}&rdquo;</span>
+                <span aria-hidden="true">&times;</span>
+              </button>
+            ) : null}
+          </div>
         ) : null}
       </div>
 

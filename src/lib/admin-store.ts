@@ -67,7 +67,18 @@ function buildCleanDatabase(): StoreDatabase {
 
 const globalDb = globalThis as unknown as {
   store101AdminDb?: StoreDatabase;
+  store101AdminDbMtimeMs?: number;
 };
+
+function getDiskDbMtimeMs(): number {
+  try {
+    const filePath = resolveDbPath();
+    if (!fs.existsSync(filePath)) return 0;
+    return fs.statSync(filePath).mtimeMs;
+  } catch {
+    return 0;
+  }
+}
 
 function loadDbFromDisk(): StoreDatabase | null {
   try {
@@ -102,9 +113,24 @@ function saveDbToDisk(db: StoreDatabase): void {
 }
 
 export function getStoreDb(): StoreDatabase {
-  if (!globalDb.store101AdminDb || globalDb.store101AdminDb.version !== DB_VERSION) {
-    globalDb.store101AdminDb = loadDbFromDisk() ?? buildCleanDatabase();
-    saveDbToDisk(globalDb.store101AdminDb);
+  const diskMtime = getDiskDbMtimeMs();
+  const staleOnDisk =
+    diskMtime > 0 && diskMtime !== (globalDb.store101AdminDbMtimeMs ?? 0);
+
+  if (
+    !globalDb.store101AdminDb ||
+    globalDb.store101AdminDb.version !== DB_VERSION ||
+    staleOnDisk
+  ) {
+    const fromDisk = loadDbFromDisk();
+    if (fromDisk) {
+      globalDb.store101AdminDb = fromDisk;
+      globalDb.store101AdminDbMtimeMs = getDiskDbMtimeMs();
+    } else {
+      globalDb.store101AdminDb = buildCleanDatabase();
+      saveDbToDisk(globalDb.store101AdminDb);
+      globalDb.store101AdminDbMtimeMs = getDiskDbMtimeMs();
+    }
   }
   return globalDb.store101AdminDb;
 }
@@ -112,6 +138,7 @@ export function getStoreDb(): StoreDatabase {
 export function saveStoreDb(db: StoreDatabase): void {
   globalDb.store101AdminDb = db;
   saveDbToDisk(db);
+  globalDb.store101AdminDbMtimeMs = getDiskDbMtimeMs();
 }
 
 export function getLiveProducts(): Product[] {

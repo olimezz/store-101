@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { ArrowUpRight, Fuel, CloudRain, Volume2 } from "lucide-react";
 import { useCatalogFilter } from "@/context/CatalogFilterContext";
 import { SupportModal } from "@/components/SupportModal";
@@ -75,53 +75,20 @@ const DELMAX_PROFILES: DelmaxModelProfile[] = [
   },
 ];
 
-const FEATURED_BRANDS = [
-  "DELMAX",
-  "MICHELIN",
-  "CONTINENTAL",
-  "PIRELLI",
-  "BRIDGESTONE",
-  "GOODYEAR",
-  "HANKOOK",
-  "DUNLOP",
-  "VREDESTEIN",
-  "YOKOHAMA",
-  "NEXEN",
-  "FALKEN",
-];
-
 export function DelmaxSpotlightSection() {
-  const { products, filters, setFilter } = useCatalogFilter();
+  const { setFilter } = useCatalogFilter();
   const [activeProfileFilter, setActiveProfileFilter] = useState<
     "all" | "estivi" | "4-stagioni" | "van"
   >("all");
   const [supportOpen, setSupportOpen] = useState(false);
-
-  const displayedBrands = useMemo(() => {
-    if (products.length === 0) {
-      return FEATURED_BRANDS;
-    }
-    const unique = Array.from(
-      new Set(products.map((p) => p.brand.trim().toUpperCase()).filter(Boolean))
-    ).sort((a, b) => {
-      if (a === "DELMAX") return -1;
-      if (b === "DELMAX") return 1;
-      return a.localeCompare(b, "it");
-    });
-    return unique.length > 0 ? unique : FEATURED_BRANDS;
-  }, [products]);
 
   const visibleProfiles =
     activeProfileFilter === "all"
       ? DELMAX_PROFILES
       : DELMAX_PROFILES.filter((m) => m.filterKey === activeProfileFilter);
 
-  const handleBrandClick = (brand: string) => {
-    if (filters.brand.toUpperCase() === brand.toUpperCase()) {
-      setFilter("brand", "all");
-    } else {
-      setFilter("brand", brand);
-    }
+  const handleSelectDelmax = () => {
+    setFilter("brand", "DELMAX");
     document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -131,39 +98,6 @@ export function DelmaxSpotlightSection() {
       aria-labelledby="delmax-heading"
       className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8"
     >
-      {/* Clickable Multibrand Strip (Coherent with PneumaticiStore.net & Store105.eu) */}
-      <div className="mb-10 rounded-xl border border-[#DCE3E6] bg-white px-4 py-3.5 shadow-card sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4E6472]">
-            Più marchi, un solo negozio:
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            {displayedBrands.map((brand) => {
-              const isDelmax = brand === "DELMAX";
-              const isSelected =
-                filters.brand.toUpperCase() === brand.toUpperCase();
-              return (
-                <button
-                  key={brand}
-                  type="button"
-                  onClick={() => handleBrandClick(brand)}
-                  className={cn(
-                    "rounded-md px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider transition-colors sm:text-sm",
-                    isSelected
-                      ? "bg-[#0874BC] text-white"
-                      : isDelmax
-                        ? "bg-[#082839] text-[#FFDB27] hover:bg-[#0874BC] hover:text-white"
-                        : "bg-[#F3F5F4] text-[#122E3E] hover:bg-[#DCE3E6]/70"
-                  )}
-                >
-                  {brand}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
       {/* 02 / SCOPRI DELMAX — Dark Petrol Editorial Banner + 5 Models Collection */}
       <div className="overflow-hidden rounded-2xl border border-[#DCE3E6] bg-white shadow-card">
         <div
@@ -207,7 +141,7 @@ export function DelmaxSpotlightSection() {
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
             <button
               type="button"
-              onClick={() => handleBrandClick("DELMAX")}
+              onClick={handleSelectDelmax}
               className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-lg bg-[#FFDB27] px-5 text-xs font-extrabold uppercase tracking-wider text-[#051C2B] transition-colors hover:bg-[#FFE765] sm:text-sm"
             >
               <span>Vedi disponibili DELMAX</span>

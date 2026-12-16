@@ -155,14 +155,6 @@ export function Footer() {
                   Cookie Policy
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/admin"
-                  className="text-xs font-semibold text-[#A2B9C6] hover:text-white"
-                >
-                  Area Riservata Gestionale / CRM
-                </Link>
-              </li>
               <li className="pt-1">
                 <button
                   type="button"

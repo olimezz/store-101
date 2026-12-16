@@ -86,7 +86,9 @@ export function parseTireSize(input: string): ParsedTireSize {
 }
 
 export function matchesTireSize(
-  product: Pick<Product, "isTire" | "width" | "aspectRatio" | "diameter">,
+  product: Pick<Product, "isTire" | "width" | "aspectRatio" | "diameter"> & {
+    sizeLabel?: string;
+  },
   tireSizeInput: string
 ): boolean {
   const parsed = parseTireSize(tireSizeInput);
@@ -98,12 +100,17 @@ export function matchesTireSize(
     return false;
   }
 
-  const prodWidth = String(product.width ?? "");
+  const labelMatch =
+    product.sizeLabel
+      ? /(\d{3})\s*[/\s]\s*(\d{2})\s*-?\s*R?\s*(\d{2})/i.exec(product.sizeLabel)
+      : null;
+
+  const prodWidth = String(product.width ?? labelMatch?.[1] ?? "");
   if (parsed.width.length > 0 && !prodWidth.startsWith(parsed.width)) {
     return false;
   }
 
-  const prodRatio = String(product.aspectRatio ?? "");
+  const prodRatio = String(product.aspectRatio ?? labelMatch?.[2] ?? "");
   if (
     parsed.aspectRatio.length > 0 &&
     !prodRatio.startsWith(parsed.aspectRatio)
@@ -111,7 +118,10 @@ export function matchesTireSize(
     return false;
   }
 
-  const prodDiamDigits = (product.diameter ?? "").replace(/\D/g, "");
+  const prodDiamDigits = (product.diameter ?? labelMatch?.[3] ?? "").replace(
+    /\D/g,
+    ""
+  );
   if (
     parsed.diameter.length > 0 &&
     !prodDiamDigits.startsWith(parsed.diameter)

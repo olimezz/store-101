@@ -36,6 +36,19 @@ export interface CatalogFilters {
   sort: SortOption;
 }
 
+const ALL_FILTER_VALUES = new Set([
+  "",
+  "all",
+  "tutti",
+  "tutte",
+  "tutte le marche",
+  "tutte le stagioni",
+]);
+
+export function isAllFilterValue(value: string | null | undefined): boolean {
+  return ALL_FILTER_VALUES.has(String(value ?? "").trim().toLowerCase());
+}
+
 const DEFAULT_FILTERS: CatalogFilters = {
   category: "tutti",
   tireSize: "",
@@ -90,23 +103,57 @@ export function CatalogFilterProvider({
 
   const setFilter = useCallback(
     <K extends keyof CatalogFilters>(key: K, value: CatalogFilters[K]) => {
-      setFilters((prev) => ({ ...prev, [key]: value }));
+      setFilters((prev) => {
+        if (key === "brand" && typeof value === "string") {
+          const normalized = isAllFilterValue(value) ? "all" : value.trim();
+          return { ...prev, brand: normalized };
+        }
+        if (key === "season" && typeof value === "string") {
+          const normalized = isAllFilterValue(value) ? "all" : value.trim();
+          const prevWasSeasonCategory =
+            prev.category === "estivi" ||
+            prev.category === "invernali" ||
+            prev.category === "4-stagioni" ||
+            prev.category === "accessori";
+          return {
+            ...prev,
+            season: normalized,
+            category: prevWasSeasonCategory ? "tutti" : prev.category,
+          };
+        }
+        return { ...prev, [key]: value };
+      });
     },
     []
   );
 
   const setCategoryNav = useCallback((category: CategoryNavKey) => {
-    setFilters((prev) => ({
-      ...prev,
-      category,
-      season:
+    setFilters((prev) => {
+      const prevWasSeasonCategory =
+        prev.category === "estivi" ||
+        prev.category === "invernali" ||
+        prev.category === "4-stagioni" ||
+        prev.category === "accessori";
+
+      if (
         category === "estivi" ||
         category === "invernali" ||
         category === "4-stagioni" ||
         category === "accessori"
-          ? category
-          : "all",
-    }));
+      ) {
+        return {
+          ...prev,
+          category,
+          season: category,
+        };
+      }
+
+      return {
+        ...prev,
+        category,
+        season: prevWasSeasonCategory ? "all" : prev.season,
+      };
+    });
   }, []);
 
   const resetFilters = useCallback(() => {
@@ -117,14 +164,27 @@ export function CatalogFilterProvider({
     return (
       filters.category !== "tutti" ||
       parseTireSize(filters.tireSize).digits.length > 0 ||
-      filters.season !== "all" ||
-      filters.brand !== "all" ||
+      !isAllFilterValue(filters.season) ||
+      !isAllFilterValue(filters.brand) ||
       filters.search.trim().length > 0
     );
   }, [filters]);
 
   const filteredProducts = useMemo(() => {
-    const query = filters.search.trim().toLowerCase().replace(/\s+/g, "");
+    const rawSearchTokens = filters.search
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((t) => t.length > 0 && !ALL_FILTER_VALUES.has(t));
+    const compactSearchQuery = rawSearchTokens.join("");
+    const searchDigits = filters.search.replace(/\D/g, "");
+
+    const activeSeason = isAllFilterValue(filters.season)
+      ? "all"
+      : filters.season;
+    const activeBrand = isAllFilterValue(filters.brand)
+      ? "all"
+      : filters.brand.trim().toUpperCase();
 
     const matched = products.filter((product) => {
       if (filters.category === "auto" && product.vehicle !== "auto") {
@@ -145,20 +205,20 @@ export function CatalogFilterProvider({
         return false;
       }
 
-      if (filters.season !== "all" && product.season !== filters.season) {
+      if (activeSeason !== "all" && product.season !== activeSeason) {
         return false;
       }
       if (!matchesTireSize(product, filters.tireSize)) {
         return false;
       }
       if (
-        filters.brand !== "all" &&
-        product.brand.toUpperCase() !== filters.brand.toUpperCase()
+        activeBrand !== "all" &&
+        product.brand.trim().toUpperCase() !== activeBrand
       ) {
         return false;
       }
 
-      if (query.length > 0) {
+      if (rawSearchTokens.length > 0) {
         const diamDigits = (product.diameter ?? "").replace(/\D/g, "");
         const numericSize =
           product.width && product.aspectRatio && diamDigits
@@ -168,8 +228,12 @@ export function CatalogFilterProvider({
           product.width && product.aspectRatio && diamDigits
             ? `${product.width}/${product.aspectRatio}/${diamDigits}`
             : "";
+        const dashSize =
+          product.width && product.aspectRatio && diamDigits
+            ? `${product.width}-${product.aspectRatio}-${diamDigits}`
+            : "";
 
-        const searchable = [
+        const searchableWithSpaces = [
           product.sku,
           product.ean ?? "",
           product.brand,
@@ -179,16 +243,42 @@ export function CatalogFilterProvider({
           product.loadSpeedIndex ?? "",
           numericSize,
           slashSize,
+          dashSize,
           product.seasonLabel,
           product.vehicleLabel,
           product.shortDescription,
         ]
           .join(" ")
-          .toLowerCase()
-          .replace(/\s+/g, "");
+          .toLowerCase();
 
-        if (!searchable.includes(query)) {
-          return false;
+        const searchableCompact = searchableWithSpaces.replace(/\s+/g, "");
+
+        const isPureSizeQuery =
+          searchDigits.length >= 5 &&
+          searchDigits === filters.search.replace(/[\s/\-rR]/g, "");
+
+        if (isPureSizeQuery) {
+          if (!matchesTireSize(product, searchDigits)) {
+            return false;
+          }
+        } else {
+          const matchesCompact =
+            compactSearchQuery.length > 0 &&
+            searchableCompact.includes(compactSearchQuery);
+          const matchesAllTokens = rawSearchTokens.every((token) => {
+            const cleanToken = token.replace(/[^a-z0-9/.-]/g, "");
+            if (!cleanToken) return true;
+            const tokenDigits = cleanToken.replace(/\D/g, "");
+            return (
+              searchableWithSpaces.includes(cleanToken) ||
+              searchableCompact.includes(cleanToken.replace(/[/\-]/g, "")) ||
+              (tokenDigits.length >= 5 && numericSize.startsWith(tokenDigits))
+            );
+          });
+
+          if (!matchesCompact && !matchesAllTokens) {
+            return false;
+          }
         }
       }
 
