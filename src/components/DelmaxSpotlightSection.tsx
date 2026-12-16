@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight, Fuel, CloudRain, Volume2 } from "lucide-react";
 import { useCatalogFilter } from "@/context/CatalogFilterContext";
 import { SupportModal } from "@/components/SupportModal";
@@ -11,6 +12,7 @@ interface DelmaxModelProfile {
   name: string;
   categoryLabel: string;
   filterKey: "all" | "estivi" | "4-stagioni" | "van";
+  image: string;
   description: string;
   fuel: string;
   wet: string;
@@ -23,6 +25,7 @@ const DELMAX_PROFILES: DelmaxModelProfile[] = [
     name: "TOURING C3",
     categoryLabel: "ESTIVO / AUTO",
     filterKey: "estivi",
+    image: "/images/profiles/touring-c3.webp",
     description:
       "Equilibrio ideale per la guida di tutti i giorni, utilitarie e berline da viaggio.",
     fuel: "C/D",
@@ -34,6 +37,7 @@ const DELMAX_PROFILES: DelmaxModelProfile[] = [
     name: "FURIOUS C3",
     categoryLabel: "ESTIVO / SPORT UHP",
     filterKey: "estivi",
+    image: "/images/profiles/furious-c3.webp",
     description:
       "Profilo Ultra High Performance per auto sportive, precisione di sterzo e stabilità in curva.",
     fuel: "B/C",
@@ -45,6 +49,7 @@ const DELMAX_PROFILES: DelmaxModelProfile[] = [
     name: "X-WEATHER FLEX",
     categoryLabel: "4 STAGIONI / AUTO",
     filterKey: "4-stagioni",
+    image: "/images/profiles/x-weather-flex.webp",
     description:
       "Un unico pneumatico per tutto l'anno: tenuta sicura con pioggia, freddo e asfalto estivo.",
     fuel: "C/D",
@@ -56,6 +61,7 @@ const DELMAX_PROFILES: DelmaxModelProfile[] = [
     name: "X-WEATHER TREK",
     categoryLabel: "4 STAGIONI / VAN 8PR",
     filterKey: "van",
+    image: "/images/profiles/x-weather-trek.webp",
     description:
       "Quattro stagioni con carcassa rinforzata 8PR progettato per furgoni e trasporto leggero.",
     fuel: "C",
@@ -67,6 +73,7 @@ const DELMAX_PROFILES: DelmaxModelProfile[] = [
     name: "EXPRESSPRO C3",
     categoryLabel: "ESTIVO / FURGONI",
     filterKey: "van",
+    image: "/images/profiles/expresspro-c3.webp",
     description:
       "Struttura rinforzata ad alta resa chilometrica per carichi gravosi e lavoro quotidiano.",
     fuel: "C",
@@ -215,7 +222,16 @@ export function DelmaxSpotlightSection() {
                       {profile.index}
                     </span>
                   </div>
-                  <h4 className="mt-1.5 font-display text-xl font-extrabold uppercase tracking-tight text-[#082839]">
+                  <div className="relative mt-3 aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#F3F5F4]/70">
+                    <Image
+                      src={profile.image}
+                      alt={`Pneumatico DELMAX ${profile.name} — ${profile.categoryLabel}`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                      className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <h4 className="mt-3 font-display text-xl font-extrabold uppercase tracking-tight text-[#082839]">
                     {profile.name}
                   </h4>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#4E6472]">
