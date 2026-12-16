@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { ArrowUpRight, Fuel, CloudRain, Volume2 } from "lucide-react";
 import { useCatalogFilter } from "@/context/CatalogFilterContext";
 import { SupportModal } from "@/components/SupportModal";
@@ -91,11 +91,25 @@ const FEATURED_BRANDS = [
 ];
 
 export function DelmaxSpotlightSection() {
-  const { filters, setFilter } = useCatalogFilter();
+  const { products, filters, setFilter } = useCatalogFilter();
   const [activeProfileFilter, setActiveProfileFilter] = useState<
     "all" | "estivi" | "4-stagioni" | "van"
   >("all");
   const [supportOpen, setSupportOpen] = useState(false);
+
+  const displayedBrands = useMemo(() => {
+    if (products.length === 0) {
+      return FEATURED_BRANDS;
+    }
+    const unique = Array.from(
+      new Set(products.map((p) => p.brand.trim().toUpperCase()).filter(Boolean))
+    ).sort((a, b) => {
+      if (a === "DELMAX") return -1;
+      if (b === "DELMAX") return 1;
+      return a.localeCompare(b, "it");
+    });
+    return unique.length > 0 ? unique : FEATURED_BRANDS;
+  }, [products]);
 
   const visibleProfiles =
     activeProfileFilter === "all"
@@ -124,7 +138,7 @@ export function DelmaxSpotlightSection() {
             Più marchi, un solo negozio:
           </span>
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            {FEATURED_BRANDS.map((brand) => {
+            {displayedBrands.map((brand) => {
               const isDelmax = brand === "DELMAX";
               const isSelected =
                 filters.brand.toUpperCase() === brand.toUpperCase();

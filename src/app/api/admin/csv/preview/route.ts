@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/admin-auth";
 import { previewEveningCsv } from "@/lib/admin-store";
-import { validateCsvFileMeta } from "@/lib/csv-security";
+import {
+  parseCsvImportOptionsFromFormData,
+  validateCsvFileMeta,
+} from "@/lib/csv-security";
 
 export const runtime = "nodejs";
 
@@ -39,7 +42,8 @@ export async function POST(request: Request) {
   }
 
   const csvText = await file.text();
-  const preview = previewEveningCsv(csvText, file.name);
+  const options = parseCsvImportOptionsFromFormData(formData);
+  const preview = previewEveningCsv(csvText, file.name, options);
 
   if (preview.totalRows === 0) {
     return NextResponse.json(

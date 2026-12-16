@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/admin-auth";
 import { applyEveningCsv } from "@/lib/admin-store";
-import { validateCsvFileMeta } from "@/lib/csv-security";
+import {
+  parseCsvImportOptionsFromFormData,
+  validateCsvFileMeta,
+} from "@/lib/csv-security";
 import { getClientIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
@@ -40,11 +43,13 @@ export async function POST(request: Request) {
   }
 
   const csvText = await file.text();
+  const options = parseCsvImportOptionsFromFormData(formData);
   const { preview, importEntry } = applyEveningCsv({
     csvText,
     filename: file.name,
     actorEmail: session.email,
     ip: getClientIp(request),
+    options,
   });
 
   return NextResponse.json({

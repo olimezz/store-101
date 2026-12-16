@@ -5,6 +5,7 @@ export type EuGrade = "A" | "B" | "C" | "D" | "E";
 export interface Product {
   id: string;
   sku: string;
+  ean?: string;
   badgeNumber: string;
   slug: string;
   brand: string;

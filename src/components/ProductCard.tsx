@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Check, ShoppingCart, Star } from "lucide-react";
@@ -9,6 +8,7 @@ import { evaluateProductLogistics, type Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { EuEnergyLabel, SeasonBadge } from "@/components/SeasonBadge";
 import { LogisticsBadge } from "@/components/LogisticsBadge";
+import { TireImage } from "@/components/TireImage";
 import { cn, formatEur } from "@/lib/utils";
 
 const QUICK_QTY_OPTIONS = [1, 2, 4] as const;
@@ -88,10 +88,10 @@ export function ProductCard({
         href={`/prodotti/${product.slug}`}
         className="relative mx-5 mt-3 block aspect-[4/3] overflow-hidden rounded-lg bg-[#F3F5F4]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0874BC]"
       >
-        <Image
+        <TireImage
           src={product.image}
           alt={`${product.brand} ${product.model} ${product.sizeLabel}`}
-          fill
+          season={product.season}
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
           className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
         />

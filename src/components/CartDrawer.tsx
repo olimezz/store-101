@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Checkbox from "@radix-ui/react-checkbox";
@@ -23,6 +22,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { LogisticsBadge } from "@/components/LogisticsBadge";
+import { TireImage } from "@/components/TireImage";
 import { cn, formatEur } from "@/lib/utils";
 
 export function CartDrawer() {
@@ -200,10 +200,10 @@ export function CartDrawer() {
                     >
                       <div className="flex gap-3">
                         <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
-                          <Image
+                          <TireImage
                             src={line.product.image}
                             alt={`${line.product.brand} ${line.product.model}`}
-                            fill
+                            season={line.product.season}
                             sizes="80px"
                             className="object-contain p-1.5"
                           />

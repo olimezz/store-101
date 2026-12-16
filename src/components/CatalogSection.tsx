@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpDown,
@@ -22,6 +21,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { SeasonBadge, EuEnergyLabel } from "@/components/SeasonBadge";
 import { LogisticsBadge } from "@/components/LogisticsBadge";
 import { SupportModal } from "@/components/SupportModal";
+import { TireImage } from "@/components/TireImage";
 import { cn, formatEur } from "@/lib/utils";
 
 const QUICK_PILLS: { key: CategoryNavKey; label: string; activeClass: string }[] = [
@@ -89,10 +89,10 @@ function CompactProductRow({ product }: { product: Product }) {
           href={`/prodotti/${product.slug}`}
           className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[#DCE3E6] bg-white"
         >
-          <Image
+          <TireImage
             src={product.image}
             alt={`${product.brand} ${product.model} ${product.sizeLabel}`}
-            fill
+            season={product.season}
             sizes="64px"
             className="object-contain p-1.5"
           />

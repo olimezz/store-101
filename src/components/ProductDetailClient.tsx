@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -18,6 +17,7 @@ import { evaluateProductLogistics, type Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { EuEnergyLabel, SeasonBadge } from "@/components/SeasonBadge";
 import { LogisticsBadge } from "@/components/LogisticsBadge";
+import { TireImage } from "@/components/TireImage";
 import { PFU_FEE_PER_TIRE_EUR } from "@/lib/pricing";
 import { cn, formatEur } from "@/lib/utils";
 
@@ -93,10 +93,10 @@ export function ProductDetailClient({
               </div>
 
               <div className="relative mx-auto mt-6 aspect-square max-w-md">
-                <Image
+                <TireImage
                   src={product.image}
                   alt={`${product.brand} ${product.model} ${product.sizeLabel}`}
-                  fill
+                  season={product.season}
                   priority
                   sizes="(max-width: 1024px) 100vw, 45vw"
                   className="object-contain p-4"
@@ -349,10 +349,10 @@ export function ProductDetailClient({
                   className="flex items-center gap-4 rounded-xl border border-[#DCE3E6] bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:border-[#0874BC] hover:shadow-card-hover"
                 >
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#F3F5F4]/60">
-                    <Image
+                    <TireImage
                       src={rel.image}
                       alt={`${rel.brand} ${rel.model}`}
-                      fill
+                      season={rel.season}
                       sizes="80px"
                       className="object-contain p-1.5"
                     />

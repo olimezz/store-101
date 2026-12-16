@@ -67,7 +67,7 @@ export function CatalogStockManager() {
         return false;
       }
       if (q) {
-        const hay = `${p.sku} ${p.brand} ${p.model} ${p.sizeLabel} ${p.seasonLabel}`.toLowerCase();
+        const hay = `${p.sku} ${p.ean ?? ""} ${p.brand} ${p.model} ${p.sizeLabel} ${p.loadSpeedIndex ?? ""} ${p.vehicleLabel} ${p.seasonLabel}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;

@@ -171,10 +171,12 @@ export function CatalogFilterProvider({
 
         const searchable = [
           product.sku,
+          product.ean ?? "",
           product.brand,
           product.model,
           product.sizeLabel,
           product.sizeLabel.replace(/\//g, ""),
+          product.loadSpeedIndex ?? "",
           numericSize,
           slashSize,
           product.seasonLabel,

@@ -10,12 +10,14 @@ import type {
   CrmCustomer,
   CsvDryRunResult,
   CsvImportAuditEntry,
+  CsvImportOptions,
   DailyAnalyticsPoint,
   OrderLogisticsOrigin,
   SplitOrderPreference,
   StoreDatabase,
 } from "@/lib/admin-types";
 import {
+  ITALIAN_VAT_MULTIPLIER,
   parseAndPreviewCsv,
   TIRE_SIZE_REGEX,
   type ValidatedCsvRow,
@@ -227,6 +229,27 @@ export function recordCookielessAnalyticsEvent(params: {
   saveStoreDb(db);
 }
 
+function resolveSeasonLabel(season: "estivi" | "invernali" | "4-stagioni"): string {
+  if (season === "estivi") return "Estivo";
+  if (season === "invernali") return "Invernale";
+  return "4 Stagioni";
+}
+
+function resolveFallbackTireImage(
+  season: "estivi" | "invernali" | "4-stagioni"
+): string {
+  if (season === "estivi") return "/images/tire-summer.jpg";
+  if (season === "invernali") return "/images/tire-winter.jpg";
+  return "/images/tire-allseason.jpg";
+}
+
+function buildUniqueProductSlug(row: ValidatedCsvRow): string {
+  return `${row.brand}-${row.modello}-${row.misura}-${row.sku}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 function buildProductFromCsvRow(
   row: ValidatedCsvRow,
   nextIndex: number
@@ -234,47 +257,54 @@ function buildProductFromCsvRow(
   const match = TIRE_SIZE_REGEX.exec(row.misura);
   const width = match?.[1] ? Number(match[1]) : undefined;
   const aspectRatio = match?.[2] ? Number(match[2]) : undefined;
-  const diameter = match?.[3] ? `R${match[3]}` : undefined;
+  const diameter = match?.[3] ? `R${match[3].toUpperCase()}` : undefined;
 
-  const seasonLabel =
-    row.stagione === "estivi"
-      ? "Estivo"
-      : row.stagione === "invernali"
-        ? "Invernale"
-        : "4 Stagioni";
-  const image =
-    row.stagione === "estivi"
-      ? "/images/tire-summer.jpg"
-      : row.stagione === "invernali"
-        ? "/images/tire-winter.jpg"
-        : "/images/tire-allseason.jpg";
-
-  const slugBase = `${row.brand}-${row.modello}-${row.misura}`
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+  const seasonLabel = resolveSeasonLabel(row.stagione);
+  const image = row.immagine_url || resolveFallbackTireImage(row.stagione);
+  const slug = buildUniqueProductSlug(row);
 
   const costEur =
     row.costo_acquisto !== null
       ? row.costo_acquisto
-      : Math.round(row.prezzo_vendita * 0.7 * 100) / 100;
+      : Math.round((row.prezzo_vendita / ITALIAN_VAT_MULTIPLIER) * 100) / 100;
+
+  const euLabel =
+    row.eu_fuel && row.eu_wet
+      ? {
+          fuel: row.eu_fuel,
+          wetGrip: row.eu_wet,
+          noiseDb: row.eu_noise_db ?? 70,
+          noiseClass: row.eu_noise_class ?? ("B" as const),
+        }
+      : undefined;
+
+  const indexSuffix = row.indice_carico_velocita
+    ? ` ${row.indice_carico_velocita}`
+    : "";
+
+  const shortDescription =
+    row.descrizione ||
+    `${row.brand} ${row.modello} ${row.misura}${indexSuffix} — ${row.vehicle_label}`;
+
+  const description = `Pneumatico ${seasonLabel.toLowerCase()} ${row.brand} ${row.modello} misura ${row.misura}${row.indice_carico_velocita ? ` (${row.indice_carico_velocita})` : ""} per ${row.vehicle_label.toLowerCase()}. Prezzo IVA e spedizione con corriere espresso inclusi in tutta Italia, con disponibilità aggiornata da magazzino STORE 101.`;
 
   return {
-    id: `prod_csv_${row.sku.toLowerCase().replace(/[^a-z0-9_]/g, "_")}`,
+    id: `prod_csv_${row.sku.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`,
     sku: row.sku,
+    ean: row.ean ?? undefined,
     badgeNumber: String(nextIndex).padStart(2, "0"),
-    slug: slugBase,
+    slug,
     brand: row.brand,
     model: row.modello,
     season: row.stagione,
     seasonLabel,
-    vehicle: "auto",
-    vehicleLabel: "Auto",
+    vehicle: row.vehicle,
+    vehicleLabel: row.vehicle_label,
     width,
     aspectRatio,
     diameter,
     sizeLabel: row.misura,
-    loadSpeedIndex: "94Y XL",
+    loadSpeedIndex: row.indice_carico_velocita ?? undefined,
     priceEur: row.prezzo_vendita,
     costEur,
     stockItalia: row.stock_italia,
@@ -285,35 +315,36 @@ function buildProductFromCsvRow(
     isTire: true,
     featured: false,
     inStock: row.stock_italia + row.stock_cina > 0,
-    dotGuarantee: "DOT 2026 (< 12 mesi)",
+    dotGuarantee: row.dot ? `DOT ${row.dot}` : "DOT Recente",
     shippingBadge:
       row.stock_italia > 0
         ? "IT 4-7 gg"
         : row.stock_cina > 0
           ? "Import 5-15 gg"
           : "Esaurito",
-    euLabel: {
-      fuel: "C",
-      wetGrip: "A",
-      noiseDb: 70,
-      noiseClass: "B",
-    },
-    shortDescription: `${row.brand} ${row.modello} ${row.misura} — sincronizzato da catalogo CSV STORE 101.`,
-    description: `Pneumatico ${seasonLabel.toLowerCase()} ${row.brand} ${row.modello} misura ${row.misura}, disponibile tramite la rete logistica integrata Italia / Import di STORE 101.`,
+    euLabel,
+    shortDescription,
+    description,
     highlights: [
-      "Sincronizzato in tempo reale tramite gestionale STORE 101",
-      "Garanzia legale 24 mesi e DOT recente certificato",
-      "Sconto automatico 5% acquistando il treno completo da 4 gomme",
+      `Misura ${row.misura}${row.indice_carico_velocita ? ` • Indice ${row.indice_carico_velocita}` : ""} • ${row.vehicle_label}`,
+      "Spedizione con corriere espresso (BRT / GLS) inclusa in tutta Italia",
+      "Garanzia legale 24 mesi, DOT recente e possibilità di ritiro a Roma",
     ],
   };
 }
 
 export function previewEveningCsv(
   csvText: string,
-  filename: string
+  filename: string,
+  options?: CsvImportOptions
 ): CsvDryRunResult {
   const db = getStoreDb();
-  const { preview } = parseAndPreviewCsv(csvText, filename, db.products);
+  const { preview } = parseAndPreviewCsv(
+    csvText,
+    filename,
+    db.products,
+    options
+  );
   return preview;
 }
 
@@ -322,13 +353,15 @@ export function applyEveningCsv(params: {
   filename: string;
   actorEmail: string;
   ip: string;
+  options?: CsvImportOptions;
 }): { preview: CsvDryRunResult; importEntry: CsvImportAuditEntry } {
   const db = getStoreDb();
   const previousProductsSnapshot = structuredClone(db.products);
   const { preview, validRows } = parseAndPreviewCsv(
     params.csvText,
     params.filename,
-    db.products
+    db.products,
+    params.options
   );
 
   const bySku = new Map<string, Product>();
@@ -342,27 +375,74 @@ export function applyEveningCsv(params: {
   let revenueDelta = 0;
   let marginDelta = 0;
 
+  const incomingSkus = new Set<string>();
+
   for (const row of validRows) {
-    const existing = bySku.get(row.sku.toUpperCase());
+    const skuKey = row.sku.toUpperCase();
+    const firstVisitInBatch = !incomingSkus.has(skuKey);
+    incomingSkus.add(skuKey);
+
+    const existing = bySku.get(skuKey);
     if (existing) {
       const oldIt = existing.stockItalia;
       const oldCn = existing.stockCina;
       const itDelta = Math.max(0, oldIt - row.stock_italia);
       const cnDelta = Math.max(0, oldCn - row.stock_cina);
-      const detectedSold =
-        row.unita_vendute_oggi !== null
+      const detectedSold = !firstVisitInBatch
+        ? 0
+        : row.unita_vendute_oggi !== null
           ? row.unita_vendute_oggi
           : itDelta + cnDelta;
 
+      const match = TIRE_SIZE_REGEX.exec(row.misura);
+      const seasonLabel = resolveSeasonLabel(row.stagione);
+
+      existing.ean = row.ean ?? existing.ean;
       existing.brand = row.brand;
       existing.model = row.modello;
+      existing.slug = buildUniqueProductSlug(row);
+      existing.season = row.stagione;
+      existing.seasonLabel = seasonLabel;
+      existing.vehicle = row.vehicle;
+      existing.vehicleLabel = row.vehicle_label;
+      existing.width = match?.[1] ? Number(match[1]) : existing.width;
+      existing.aspectRatio = match?.[2]
+        ? Number(match[2])
+        : existing.aspectRatio;
+      existing.diameter = match?.[3]
+        ? `R${match[3].toUpperCase()}`
+        : existing.diameter;
       existing.sizeLabel = row.misura;
+      existing.loadSpeedIndex = row.indice_carico_velocita ?? undefined;
       existing.stockItalia = row.stock_italia;
       existing.stockCina = row.stock_cina;
       existing.priceEur = row.prezzo_vendita;
       if (row.costo_acquisto !== null) {
         existing.costEur = row.costo_acquisto;
       }
+      if (row.immagine_url) {
+        existing.image = row.immagine_url;
+      }
+      if (row.descrizione) {
+        existing.shortDescription = row.descrizione;
+      }
+      if (row.dot) {
+        existing.dotGuarantee = `DOT ${row.dot}`;
+      }
+      if (row.eu_fuel && row.eu_wet) {
+        existing.euLabel = {
+          fuel: row.eu_fuel,
+          wetGrip: row.eu_wet,
+          noiseDb: row.eu_noise_db ?? 70,
+          noiseClass: row.eu_noise_class ?? "B",
+        };
+      }
+      existing.description = `Pneumatico ${seasonLabel.toLowerCase()} ${row.brand} ${row.modello} misura ${row.misura}${row.indice_carico_velocita ? ` (${row.indice_carico_velocita})` : ""} per ${row.vehicle_label.toLowerCase()}. Prezzo IVA e spedizione con corriere espresso inclusi in tutta Italia, con disponibilità aggiornata da magazzino STORE 101.`;
+      existing.highlights = [
+        `Misura ${row.misura}${row.indice_carico_velocita ? ` • Indice ${row.indice_carico_velocita}` : ""} • ${row.vehicle_label}`,
+        "Spedizione con corriere espresso (BRT / GLS) inclusa in tutta Italia",
+        "Garanzia legale 24 mesi, DOT recente e possibilità di ritiro a Roma",
+      ];
       existing.inStock = row.stock_italia + row.stock_cina > 0;
       existing.shippingBadge =
         row.stock_italia > 0
@@ -386,6 +466,16 @@ export function applyEveningCsv(params: {
       bySku.set(created.sku.toUpperCase(), created);
     }
   }
+
+  if ((params.options?.syncMode ?? "merge") === "replace" && validRows.length > 0) {
+    db.products = db.products.filter((p) =>
+      incomingSkus.has(p.sku.toUpperCase())
+    );
+  }
+
+  db.products.forEach((p, index) => {
+    p.badgeNumber = String(index + 1).padStart(2, "0");
+  });
 
   if (totalSoldFromCsv > 0) {
     const today = ensureTodayAnalyticsPoint(db);
@@ -421,7 +511,7 @@ export function applyEveningCsv(params: {
     actorEmail: params.actorEmail,
     action: "CSV_APPLY",
     target: preview.filename,
-    details: `Aggiornati ${preview.updatedCount} SKU, creati ${preview.createdCount} SKU, errori ${preview.errorCount}, vendite rilevate ${preview.totalDetectedUnitsSold}.`,
+    details: `Aggiornati ${preview.updatedCount} SKU, creati ${preview.createdCount} SKU${preview.removedCount ? `, rimossi ${preview.removedCount} SKU` : ""}, errori ${preview.errorCount}, vendite rilevate ${preview.totalDetectedUnitsSold}.`,
     ip: params.ip,
   });
 

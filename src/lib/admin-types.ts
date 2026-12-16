@@ -139,12 +139,23 @@ export interface AdminAuditEntry {
   createdAt: string;
 }
 
+export interface CsvImportOptions {
+  vatMode?: "auto" | "add_22" | "already_included";
+  markupPercent?: number;
+  markupFixedEur?: number;
+  stockTarget?: "italia" | "cina";
+  syncMode?: "merge" | "replace";
+}
+
 export interface CsvPreviewRowDiff {
   rowNumber: number;
   sku: string;
+  ean?: string | null;
   brand: string;
   model: string;
   sizeLabel: string;
+  loadSpeedIndex?: string | null;
+  vehicleLabel?: string;
   season: "estivi" | "invernali" | "4-stagioni";
   action: "update" | "create" | "error";
   errors: string[];
@@ -155,6 +166,7 @@ export interface CsvPreviewRowDiff {
   oldPriceEur: number | null;
   newPriceEur: number;
   newCostEur: number | null;
+  imageUrl?: string | null;
   detectedUnitsSold: number;
   logisticsAfter: "italia" | "cina" | "out_of_stock";
 }
@@ -164,8 +176,15 @@ export interface CsvDryRunResult {
   totalRows: number;
   updatedCount: number;
   createdCount: number;
+  removedCount?: number;
   errorCount: number;
   totalDetectedUnitsSold: number;
+  detectedFormat?: "listino_fornitore" | "dual_source";
+  vatApplied?: boolean;
+  markupPercent?: number;
+  markupFixedEur?: number;
+  stockTarget?: "italia" | "cina";
+  syncMode?: "merge" | "replace";
   rows: CsvPreviewRowDiff[];
 }
 
